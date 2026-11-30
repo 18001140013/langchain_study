@@ -1,0 +1,23 @@
+{'messages': 
+[
+
+【1】发送问题给模型：
+HumanMessage(content='获取当前位置，并告诉我天气情况', additional_kwargs={}, response_metadata={}, id='71aaa39f-dabf-4d6e-ac3b-463290bede2e'), 
+
+【2】模型推理，告诉工具函数调用：get_current_location  // 字段：tool_calls  // 当前使用模型：model_name='qwen3:8b'
+AIMessage(content='', additional_kwargs={}, response_metadata={'model': 'qwen3:8b', 'created_at': '2026-11-30T12:52:00.38213Z', 'done': True, 'done_reason': 'stop', 'total_duration': 12644883292, 'load_duration': 3051500, 'prompt_eval_count': 174, 'prompt_eval_duration': 119905000, 'eval_count': 138, 'eval_duration': 12508701000, 'logprobs': None, 'model_name': 'qwen3:8b', 'model_provider': 'ollama'}, id='lc_run--01a22c82-ed95-763b-9ba6-b54dc5fcb60a-0', tool_calls=[{'name': 'get_current_location', 'args': {}, 'id': '13e231da-ce2c-4d25-962c-eda43bcb1cd3', 'type': 'tool_call'}], invalid_tool_calls=[], usage_metadata={'input_tokens': 174, 'output_tokens': 138, 'total_tokens': 312}), 
+
+【3】执行工具调用：get_current_location()
+ToolMessage(content='当前位置为北京市。', name='get_current_location', id='bebb2f9a-8ed3-4893-973e-b252a469cfbf', tool_call_id='13e231da-ce2c-4d25-962c-eda43bcb1cd3'), 
+
+【4】模型推理，告诉工具函数调用：get_weather()   // 字段：tool_calls   // 第4条消息访问时切换模型：当前使用模型：model_name='deepseek-flash'
+AIMessage(content='', additional_kwargs={'refusal': None}, response_metadata={'token_usage': {'completion_tokens': 38, 'prompt_tokens': 348, 'total_tokens': 386, 'completion_tokens_details': None, 'prompt_tokens_details': {'audio_tokens': None, 'cache_write_tokens': None, 'cached_tokens': 128, 'image_tokens': None, 'text_tokens': None}, 'prompt_cache_hit_tokens': 128, 'prompt_cache_miss_tokens': 220}, 'model_provider': 'deepseek', 'model_name': 'deepseek-flash', 'system_fingerprint': 'bc19ba97cbe016479903222bb1578db6', 'id': '8c07b8d6-acdb-4daf-b98d-f25c58420482', 'finish_reason': 'tool_calls', 'logprobs': None, 'normalized_finish_reason': 'tool_call'}, id='lc_run--01a22c83-1f13-71b4-bb49-bf8165be9833-0', tool_calls=[{'name': 'get_weather', 'args': {'city': '北京市'}, 'id': 'call_00_7dZ4eDA2UkxEVVOWGDAQ9752', 'type': 'tool_call'}], invalid_tool_calls=[], usage_metadata={'input_tokens': 348, 'output_tokens': 38, 'total_tokens': 386, 'input_token_details': {'cache_read': 128}, 'output_token_details': {}}), 
+
+【5】执行工具调用：get_weather()
+ToolMessage(content='北京市的天气为晴朗，5°C。', name='get_weather', id='40e0f4be-4538-4867-83e7-9257fc5d17ef', tool_call_id='call_00_7dZ4eDA2UkxEVVOWGDAQ9752'), 
+
+【6】最后将消息传给模型，模型拿到答案后组织返回消息 
+		// 模型返回的原始数据response_metadata：中包含字段：1 模型提供商model_provider='deepseek'  2 模型名model_name='deepseek-flash'
+AIMessage(content='当前位置是**北京市**，天气情况为：**晴朗，气温 5°C**。\n\n今天天气不错，适合外出，但温度偏低，建议穿厚一点的外套注意保暖 🧥', additional_kwargs={'refusal': None}, response_metadata={'token_usage': {'completion_tokens': 42, 'prompt_tokens': 407, 'total_tokens': 449, 'completion_tokens_details': None, 'prompt_tokens_details': {'audio_tokens': None, 'cache_write_tokens': None, 'cached_tokens': 256, 'image_tokens': None, 'text_tokens': None}, 'prompt_cache_hit_tokens': 256, 'prompt_cache_miss_tokens': 151}, 'model_provider': 'deepseek', 'model_name': 'deepseek-flash', 'system_fingerprint': 'bc19ba97cbe016479903222bb1578db6', 'id': '1f58d466-a982-4486-b027-b5568157a0a6', 'finish_reason': 'stop', 'logprobs': None, 'normalized_finish_reason': 'stop'}, id='lc_run--01a22c83-223b-734e-aa82-28ae1f3fd741-0', tool_calls=[], invalid_tool_calls=[], usage_metadata={'input_tokens': 407, 'output_tokens': 42, 'total_tokens': 449, 'input_token_details': {'cache_read': 256}, 'output_token_details': {}})
+
+]}
