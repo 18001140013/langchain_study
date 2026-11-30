@@ -41,7 +41,7 @@ deepseek_llm: BaseChatModel = init_chat_model(
     api_key=DEEPSEEK_API_KEY, base_url=DEEPSEEK_BASE_URL, )
 
 
-# 1. 定义动态模型选择中间件
+# 1. 定义动态模型选择中间件, 循环invoke模型前都会触发。
 @wrap_model_call
 def dynamic_model_selection(request: ModelRequest, handler) -> ModelResponse:
     """根据对话消息数动态选择模型"""
@@ -75,5 +75,9 @@ agent: CompiledStateGraph = create_agent(
 resp: dict = agent.invoke({"messages": [{"role": "user", "content": "获取当前位置，并告诉我天气情况"}]})
 
 print(type(resp))  # dict
-print(resp)
+
 print(f'返回结果：{resp['messages'][-1].content}')
+
+# 格式化输出所有消息
+for msg in resp["messages"]:
+    msg.pretty_print()
