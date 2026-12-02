@@ -1,0 +1,27 @@
+一、
+{
+'messages': [
+	HumanMessage(content='帮我提取人名、年龄：华子1993年出生来自北京', additional_kwargs={}, response_metadata={}, id='bcb56e87-9334-48a3-8474-12f0f2306449'), 
+	
+	// 其实返回了tool, 原理就是用的内部@tool ：StructResponseInfo
+	AIMessage(content='', additional_kwargs={'refusal': None}, response_metadata={'token_usage': {'completion_tokens': 53, 'prompt_tokens': 302, 'total_tokens': 355, 'completion_tokens_details': None, 'prompt_tokens_details': {'audio_tokens': None, 'cache_write_tokens': None, 'cached_tokens': 0, 'image_tokens': None, 'text_tokens': None}, 'prompt_cache_hit_tokens': 0, 'prompt_cache_miss_tokens': 302}, 'model_provider': 'deepseek', 'model_name': 'deepseek-flash', 'system_fingerprint': 'bc19ba97cbe016479903222bb1578db6', 'id': 'cc5de3ee-d24d-4cac-832c-7abd17593938', 'finish_reason': 'tool_calls', 'logprobs': None, 'normalized_finish_reason': 'tool_call'}, id='lc_run--01a2366a-7a0b-7749-ac45-4d74321e4042-0', tool_calls=[{'name': 'StructResponseInfo', 'args': {'name': '华子', 'age': '1993年出生'}, 'id': 'call_00_54ehQPaZ4J4ErndqdJGO0748', 'type': 'tool_call'}], invalid_tool_calls=[], usage_metadata={'input_tokens': 302, 'output_tokens': 53, 'total_tokens': 355, 'input_token_details': {'cache_read': 0}, 'output_token_details': {}}), 
+	
+	ToolMessage(content="Returning structured response: name='华子' age='1993年出生'", name='StructResponseInfo', id='49a044ec-de8a-44dd-bd1b-82d5510816af', tool_call_id='call_00_54ehQPaZ4J4ErndqdJGO0748')
+],
+'structured_response': StructResponseInfo(name='华子', age='1993年出生')
+}
+
+二、设置tool_message_content后：
+
+{
+'messages': [
+						HumanMessage(content='帮我提取人名、年龄：华子1993年出生来自北京', additional_kwargs={}, response_metadata={}, id='ce89043a-397c-4d1f-bbc8-df3aa180b4e7'), 
+						
+						AIMessage(content='', additional_kwargs={'refusal': None}, response_metadata={'token_usage': {'completion_tokens': 50, 'prompt_tokens': 312, 'total_tokens': 362, 'completion_tokens_details': None, 'prompt_tokens_details': {'audio_tokens': None, 'cache_write_tokens': None, 'cached_tokens': 128, 'image_tokens': None, 'text_tokens': None}, 'prompt_cache_hit_tokens': 128, 'prompt_cache_miss_tokens': 184}, 'model_provider': 'deepseek', 'model_name': 'deepseek-flash', 'system_fingerprint': 'bc19ba97cbe016479903222bb1578db6', 'id': 'e81490d7-cded-45ad-a8fd-0003181f7dc3', 'finish_reason': 'tool_calls', 'logprobs': None, 'normalized_finish_reason': 'tool_call'}, id='lc_run--01a2368c-0523-7678-b1da-187ba34b0898-0', tool_calls=[{'name': 'StructResponseInfo', 'args': {'name': '华子', 'age': 32}, 'id': 'call_00_izwDOCGHS7ntCSrF5W907729', 'type': 'tool_call'}], invalid_tool_calls=[], usage_metadata={'input_tokens': 312, 'output_tokens': 50, 'total_tokens': 362, 'input_token_details': {'cache_read': 128}, 'output_token_details': {}}), 
+						// 不会再将数据传给模型
+						ToolMessage(content='数据已提取成功！', name='StructResponseInfo', id='64e41c59-b7af-49f7-8aee-0f6d9b649ef8', tool_call_id='call_00_izwDOCGHS7ntCSrF5W907729')
+				],
+
+'structured_response': StructResponseInfo(name='华子', age=32)
+
+}
