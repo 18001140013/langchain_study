@@ -1,0 +1,98 @@
+一、response:
+{'messages': 
+	[
+		HumanMessage(content='请帮我查一下tk2025012001工单的详细信息', additional_kwargs={}, response_metadata={}, id='3978f815-f8a4-4c43-9a86-134bc4cf7b36'), 
+		
+		AIMessage(content="I'll look up that ticket for you.", additional_kwargs={'refusal': None}, response_metadata={'token_usage': {'completion_tokens': 52, 'prompt_tokens': 522, 'total_tokens': 574, 'completion_tokens_details': None, 'prompt_tokens_details': {'audio_tokens': None, 'cache_write_tokens': None, 'cached_tokens': 0, 'image_tokens': None, 'text_tokens': None}, 'prompt_cache_hit_tokens': 0, 'prompt_cache_miss_tokens': 522}, 'model_provider': 'deepseek', 'model_name': 'deepseek-flash', 'system_fingerprint': 'bc19ba97cbe016479903222bb1578db6', 'id': 'f7ea2ebf-9aed-41f2-985b-a3007dcf5ba2', 'finish_reason': 'tool_calls', 'logprobs': None, 'normalized_finish_reason': 'tool_call'}, id='lc_run--01a23523-73c4-70c2-8b2a-08695ee51535-0', tool_calls=[{'name': 'query_tickets', 'args': {'ticket_id': 'tk2025012001'}, 'id': 'call_00_UPbysRT0aF2ns319aIA76794', 'type': 'tool_call'}], invalid_tool_calls=[], usage_metadata={'input_tokens': 522, 'output_tokens': 52, 'total_tokens': 574, 'input_token_details': {'cache_read': 0}, 'output_token_details': {}}),
+		
+		 ToolMessage(content='{\n  "total_count": 1,\n  "tickets": [\n    {\n      "ticket_id": "TK2025012001",\n      "assigner": "张三",\n      "title": "登录页面加载缓慢",\n      "status": "open",\n      "priority": "low"\n    }\n  ]\n}', name='query_tickets', id='e36e57e4-7cf5-41d4-a2f8-0bf18f07ad9c', tool_call_id='call_00_UPbysRT0aF2ns319aIA76794'), 
+		 
+		 AIMessage(content='已查询到工单 **TK2025012001** 的详细信息：\n\n| 字段 | 内容 |\n|------|------|\n| 工单号 | TK2025012001 |\n| 标题 | 登录页面加载缓慢 |\n| 负责人 | 张三 |\n| 状态 | open（待处理） |\n| 优先级 | low（低） |\n\n从当前信息来看，该工单还处于「待处理」状态，优先级为「低」，由张三负责。\n\n需要我帮您做进一步的操作吗？比如：\n- 查询张三负责的其他工单\n- 查看其他待处理（open）工单\n- 查询高优先级或紧急工单\n\n不过需要说明的是，当前任务只支持查询工单信息，暂不支持修改工单状态或指派人员。', additional_kwargs={'refusal': None}, response_metadata={'token_usage': {'completion_tokens': 167, 'prompt_tokens': 652, 'total_tokens': 819, 'completion_tokens_details': None, 'prompt_tokens_details': {'audio_tokens': None, 'cache_write_tokens': None, 'cached_tokens': 512, 'image_tokens': None, 'text_tokens': None}, 'prompt_cache_hit_tokens': 512, 'prompt_cache_miss_tokens': 140}, 'model_provider': 'deepseek', 'model_name': 'deepseek-flash', 'system_fingerprint': 'bc19ba97cbe016479903222bb1578db6', 'id': '4f16fc26-52af-41ee-8bf4-ca3660253a47', 'finish_reason': 'stop', 'logprobs': None, 'normalized_finish_reason': 'stop'}, id='lc_run--01a23523-75e5-76b6-a130-57e03b94796e-0', tool_calls=[], invalid_tool_calls=[], usage_metadata={'input_tokens': 652, 'output_tokens': 167, 'total_tokens': 819, 'input_token_details': {'cache_read': 512}, 'output_token_details': {}})
+	]
+}
+
+二、ModelRequest 
+// 第一次传
+ModelRequest( 
+	model=ChatDeepSeek(metadata={'lc_versions': {'langchain-core': '1.8.4', 'langchain': '1.5.2', 'langchain-openai': '1.8.5', 'langchain-deepseek': '1.2.1'}}, client=<openai.resources.chat.completions.completions.Completions object at 0x109ffba10>, async_client=<openai.resources.chat.completions.completions.AsyncCompletions object at 0x10a548590>, root_client=<openai.OpenAI object at 0x109ed2ba0>, root_async_client=<openai.AsyncOpenAI object at 0x109ffbb60>, model_name='deepseek-chat', model_kwargs={}, openai_api_key=SecretStr('**********'), stream_chunk_timeout=120.0, api_key=SecretStr('**********'), api_base='https://api.deepseek.com'), 
+	
+	messages=[
+		HumanMessage(content='请帮我查一下tk2025012001工单的详细信息', additional_kwargs={}, response_metadata={}, id='1cd2ce95-16fd-4ec2-b90b-dd8a36b1d47a')
+		], 
+	
+	system_message=SystemMessage(content='你是一个助手，你可以查询工单系统的工单信息。', additional_kwargs={}, response_metadata={}), 
+	
+	tool_choice=None, 
+	
+	# 这里会把工具中的注释与args_schema 一同传给模型
+	tools=[StructuredTool(name='query_tickets', description='查询工单系统，支持多条件筛选。\n\n此工具用于从工单管理系统中检索符合特定条件的工单信息。\n至少需要提供一个筛选条件，否则返回最近创建的工单。', args_schema=<class '__main__.TicketQueryInput'>, func=<function query_tickets at 0x10a7f5bc0>)], 
+	
+	response_format=None, 
+	
+	state={'messages': [HumanMessage(content='请帮我查一下tk2025012001工单的详细信息', additional_kwargs={}, response_metadata={}, id='1cd2ce95-16fd-4ec2-b90b-dd8a36b1d47a')]}, 
+	
+	runtime=Runtime(context=None, store=None, stream_writer=<function Pregel.stream.<locals>.stream_writer at 0x10a7f7b00>, heartbeat=<function _no_op_heartbeat at 0x109168540>, previous=None, execution_info=ExecutionInfo(checkpoint_id='1f1ee101-4676-6460-8000-b5e8a54c263a', checkpoint_ns='model:3a4cfe65-4141-047f-85e4-159f55afdb6f', task_id='3a4cfe65-4141-047f-85e4-159f55afdb6f', thread_id=None, run_id=None, node_attempt=1, node_first_attempt_time=1796188825.440459), server_info=None, control=<langgraph.runtime.RunControl object at 0x10a83c2e0>), 
+	
+	model_settings={}
+	)
+	
+	// 第二次传
+	ModelRequest(
+		model=ChatDeepSeek(metadata={'lc_versions': {'langchain-core': '1.8.4', 'langchain': '1.5.2', 'langchain-openai': '1.8.5', 'langchain-deepseek': '1.2.1'}}, client=<openai.resources.chat.completions.completions.Completions object at 0x10c573a10>, async_client=<openai.resources.chat.completions.completions.AsyncCompletions object at 0x10c728590>, root_client=<openai.OpenAI object at 0x10bfb2ba0>, root_async_client=<openai.AsyncOpenAI object at 0x10c573b60>, model_name='deepseek-chat', model_kwargs={}, openai_api_key=SecretStr('**********'), stream_chunk_timeout=120.0, api_key=SecretStr('**********'), api_base='https://api.deepseek.com'), 
+		
+		messages=[
+			HumanMessage(content='请帮我查一下tk2025012001工单的详细信息', additional_kwargs={}, response_metadata={}, id='937857a4-70ac-4901-b7a4-4a50f4489668'), 
+			
+			AIMessage(content='我来帮您查询这个工单。', additional_kwargs={'refusal': None}, response_metadata={'token_usage': {'completion_tokens': 51, 'prompt_tokens': 522, 'total_tokens': 573, 'completion_tokens_details': None, 'prompt_tokens_details': {'audio_tokens': None, 'cache_write_tokens': None, 'cached_tokens': 384, 'image_tokens': None, 'text_tokens': None}, 'prompt_cache_hit_tokens': 384, 'prompt_cache_miss_tokens': 138}, 'model_provider': 'deepseek', 'model_name': 'deepseek-flash', 'system_fingerprint': 'bc19ba97cbe016479903222bb1578db6', 'id': '0e9c6ad7-da93-4f47-89a3-4897e7273084', 'finish_reason': 'tool_calls', 'logprobs': None, 'normalized_finish_reason': 'tool_call'}, id='lc_run--01a2353a-1986-75d2-abfd-c67cf59c3339-0', 
+			// ticket_id？
+			tool_calls=[{'name': 'query_tickets', 'args': {'ticket_id': 'tk2025012001'}, 'id': 'call_00_KHEuGLXz1dBy0Nqww4Ni9483', 'type': 'tool_call'}], 
+			invalid_tool_calls=[], u
+			sage_metadata={'input_tokens': 522, 'output_tokens': 51, 'total_tokens': 573, 'input_token_details': {'cache_read': 384}, 'output_token_details': {}}), 
+			
+			ToolMessage(content='{\n  "total_count": 1,\n  "tickets": [\n    {\n      "ticket_id": "TK2025012001",\n      "assigner": "张三",\n      "title": "登录页面加载缓慢",\n      "status": "open",\n      "priority": "low"\n    }\n  ]\n}', name='query_tickets', id='6ad1ff44-4b86-4c54-95f1-8c23d98cfb37', tool_call_id='call_00_KHEuGLXz1dBy0Nqww4Ni9483')
+			], 
+		
+		system_message=SystemMessage(content='你是一个助手，你可以查询工单系统的工单信息。', additional_kwargs={}, response_metadata={}), 
+		
+		tool_choice=None, 
+		
+		tools=[StructuredTool(name='query_tickets', description='查询工单系统，支持多条件筛选。\n\n此工具用于从工单管理系统中检索符合特定条件的工单信息。\n至少需要提供一个筛选条件，否则返回最近创建的工单。', args_schema=<class '__main__.TicketQueryInput'>, func=<function query_tickets at 0x10cbb1bc0>)], 
+		
+		response_format=None, 
+		
+		state={'messages': [
+		HumanMessage(content='请帮我查一下tk2025012001工单的详细信息', additional_kwargs={}, response_metadata={}, id='937857a4-70ac-4901-b7a4-4a50f4489668'), 
+		AIMessage(content='我来帮您查询这个工单。', additional_kwargs={'refusal': None}, response_metadata={'token_usage': {'completion_tokens': 51, 'prompt_tokens': 522, 'total_tokens': 573, 'completion_tokens_details': None, 'prompt_tokens_details': {'audio_tokens': None, 'cache_write_tokens': None, 'cached_tokens': 384, 'image_tokens': None, 'text_tokens': None}, 'prompt_cache_hit_tokens': 384, 'prompt_cache_miss_tokens': 138}, 'model_provider': 'deepseek', 'model_name': 'deepseek-flash', 'system_fingerprint': 'bc19ba97cbe016479903222bb1578db6', 'id': '0e9c6ad7-da93-4f47-89a3-4897e7273084', 'finish_reason': 'tool_calls', 'logprobs': None, 'normalized_finish_reason': 'tool_call'}, id='lc_run--01a2353a-1986-75d2-abfd-c67cf59c3339-0', tool_calls=[{'name': 'query_tickets', 'args': {'ticket_id': 'tk2025012001'}, 'id': 'call_00_KHEuGLXz1dBy0Nqww4Ni9483', 'type': 'tool_call'}], invalid_tool_calls=[], usage_metadata={'input_tokens': 522, 'output_tokens': 51, 'total_tokens': 573, 'input_token_details': {'cache_read': 384}, 'output_token_details': {}}), 
+		ToolMessage(content='{\n  "total_count": 1,\n  "tickets": [\n    {\n      "ticket_id": "TK2025012001",\n      "assigner": "张三",\n      "title": "登录页面加载缓慢",\n      "status": "open",\n      "priority": "low"\n    }\n  ]\n}', name='query_tickets', id='6ad1ff44-4b86-4c54-95f1-8c23d98cfb37', tool_call_id='call_00_KHEuGLXz1dBy0Nqww4Ni9483')]}, 
+		
+		runtime=Runtime(context=None, store=None, stream_writer=<function Pregel.stream.<locals>.stream_writer at 0x10cbb3b00>, heartbeat=<function _no_op_heartbeat at 0x10af48540>, previous=None, execution_info=ExecutionInfo(checkpoint_id='1f1ee114-1a50-6f26-8002-3c2778cf464a', checkpoint_ns='model:d5a07e3e-c377-1bf4-2fde-ba8586663a8e', task_id='d5a07e3e-c377-1bf4-2fde-ba8586663a8e', thread_id=None, run_id=None, node_attempt=1, node_first_attempt_time=1796189330.8389702), server_info=None, control=<langgraph.runtime.RunControl object at 0x10cb3e260>), 
+		
+		model_settings={}
+	)
+	
+	
+	三、测试为什么模型可以推理出工具中的字段名字？
+	ModelRequest(model=ChatDeepSeek(metadata={'lc_versions': {'langchain-core': '1.8.4', 'langchain': '1.5.2', 'langchain-openai': '1.8.5', 'langchain-deepseek': '1.2.1'}}, client=<openai.resources.chat.completions.completions.Completions object at 0x10600fa10>, async_client=<openai.resources.chat.completions.completions.AsyncCompletions object at 0x10655c590>, root_client=<openai.OpenAI object at 0x105ee6ba0>, root_async_client=<openai.AsyncOpenAI object at 0x10600fb60>, model_name='deepseek-chat', model_kwargs={}, openai_api_key=SecretStr('**********'), stream_chunk_timeout=120.0, api_key=SecretStr('**********'), api_base='https://api.deepseek.com'), messages=[HumanMessage(content='请帮我查一下tk2025012001工单的详细信息', additional_kwargs={}, response_metadata={}, id='60ea0f6c-01ac-407c-a07c-d6613f497afe')], system_message=SystemMessage(content='你是一个助手，你可以查询工单系统的工单信息。', additional_kwargs={}, response_metadata={}), tool_choice=None, tools=[StructuredTool(name='query_tickets', description='查询工单系统，支持多条件筛选。\n\n此工具用于从工单管理系统中检索符合特定条件的工单信息。\n至少需要提供一个筛选条件，否则返回最近创建的工单。', args_schema=<class '__main__.TicketQueryInput'>, func=<function query_tickets at 0x106809bc0>)], response_format=None, state={'messages': [HumanMessage(content='请帮我查一下tk2025012001工单的详细信息', additional_kwargs={}, response_metadata={}, id='60ea0f6c-01ac-407c-a07c-d6613f497afe')]}, runtime=Runtime(context=None, store=None, stream_writer=<function Pregel.stream.<locals>.stream_writer at 0x10680bb00>, heartbeat=<function _no_op_heartbeat at 0x10517c540>, previous=None, execution_info=ExecutionInfo(checkpoint_id='1f1ee146-887e-6764-8000-bb21f8a9160c', checkpoint_ns='model:d493364c-98eb-72e6-121a-a7b8832f60c2', task_id='d493364c-98eb-72e6-121a-a7b8832f60c2', thread_id=None, run_id=None, node_attempt=1, node_first_attempt_time=1796190684.5690649), server_info=None, control=<langgraph.runtime.RunControl object at 0x1067f8610>), model_settings={})
+
+
+ModelRequest(model=ChatDeepSeek(metadata={'lc_versions': {'langchain-core': '1.8.4', 'langchain': '1.5.2', 'langchain-openai': '1.8.5', 'langchain-deepseek': '1.2.1'}}, client=<openai.resources.chat.completions.completions.Completions object at 0x10600fa10>, async_client=<openai.resources.chat.completions.completions.AsyncCompletions object at 0x10655c590>, root_client=<openai.OpenAI object at 0x105ee6ba0>, root_async_client=<openai.AsyncOpenAI object at 0x10600fb60>, model_name='deepseek-chat', model_kwargs={}, openai_api_key=SecretStr('**********'), stream_chunk_timeout=120.0, api_key=SecretStr('**********'), api_base='https://api.deepseek.com'), 
+
+messages=[
+	HumanMessage(content='请帮我查一下tk2025012001工单的详细信息', additional_kwargs={}, response_metadata={}, id='60ea0f6c-01ac-407c-a07c-d6613f497afe'), 
+	
+	AIMessage(content="I'll look up that ticket for you.", additional_kwargs={'refusal': None}, response_metadata={'token_usage': {'completion_tokens': 52, 'prompt_tokens': 522, 'total_tokens': 574, 'completion_tokens_details': None, 'prompt_tokens_details': {'audio_tokens': None, 'cache_write_tokens': None, 'cached_tokens': 128, 'image_tokens': None, 'text_tokens': None}, 'prompt_cache_hit_tokens': 128, 'prompt_cache_miss_tokens': 394}, 'model_provider': 'deepseek', 'model_name': 'deepseek-flash', 'system_fingerprint': 'bc19ba97cbe016479903222bb1578db6', 'id': 'c419e365-dbb6-47a2-a460-b573fb32520b', 'finish_reason': 'tool_calls', 'logprobs': None, 'normalized_finish_reason': 'tool_call'}, id='lc_run--01a2354e-c59a-7789-94ff-b1c5d3106112-0', 
+	tool_calls=[{'name': 'query_tickets', 'args': {'test_aaa': 'tk2025012001'}, 'id': 'call_00_kOA1nMugCGlN1jSFiFGw9280', 'type': 'tool_call'}], invalid_tool_calls=[], usage_metadata={'input_tokens': 522, 'output_tokens': 52, 'total_tokens': 574, 'input_token_details': {'cache_read': 128}, 'output_token_details': {}}), 
+	
+	ToolMessage(content='{\n  "total_count": 1,\n  "tickets": [\n    {\n      "ticket_id": "TK2025012001",\n      "assigner": "张三",\n      "title": "登录页面加载缓慢",\n      "status": "open",\n      "priority": "low"\n    }\n  ]\n}', name='query_tickets', id='34cb5f50-bd7c-4f7c-8ef5-457e1969af5a', tool_call_id='call_00_kOA1nMugCGlN1jSFiFGw9280')
+	], 
+
+system_message=SystemMessage(content='你是一个助手，你可以查询工单系统的工单信息。', additional_kwargs={}, response_metadata={}), tool_choice=None, tools=[StructuredTool(name='query_tickets', description='查询工单系统，支持多条件筛选。\n\n此工具用于从工单管理系统中检索符合特定条件的工单信息。\n至少需要提供一个筛选条件，否则返回最近创建的工单。', args_schema=<class '__main__.TicketQueryInput'>, func=<function query_tickets at 0x106809bc0>)], response_format=None, state={'messages': [HumanMessage(content='请帮我查一下tk2025012001工单的详细信息', additional_kwargs={}, response_metadata={}, id='60ea0f6c-01ac-407c-a07c-d6613f497afe'), AIMessage(content="I'll look up that ticket for you.", additional_kwargs={'refusal': None}, response_metadata={'token_usage': {'completion_tokens': 52, 'prompt_tokens': 522, 'total_tokens': 574, 'completion_tokens_details': None, 'prompt_tokens_details': {'audio_tokens': None, 'cache_write_tokens': None, 'cached_tokens': 128, 'image_tokens': None, 'text_tokens': None}, 'prompt_cache_hit_tokens': 128, 'prompt_cache_miss_tokens': 394}, 'model_provider': 'deepseek', 'model_name': 'deepseek-flash', 'system_fingerprint': 'bc19ba97cbe016479903222bb1578db6', 'id': 'c419e365-dbb6-47a2-a460-b573fb32520b', 'finish_reason': 'tool_calls', 'logprobs': None, 'normalized_finish_reason': 'tool_call'}, id='lc_run--01a2354e-c59a-7789-94ff-b1c5d3106112-0', tool_calls=[{'name': 'query_tickets', 'args': {'test_aaa': 'tk2025012001'}, 'id': 'call_00_kOA1nMugCGlN1jSFiFGw9280', 'type': 'tool_call'}], invalid_tool_calls=[], usage_metadata={'input_tokens': 522, 'output_tokens': 52, 'total_tokens': 574, 'input_token_details': {'cache_read': 128}, 'output_token_details': {}}), ToolMessage(content='{\n  "total_count": 1,\n  "tickets": [\n    {\n      "ticket_id": "TK2025012001",\n      "assigner": "张三",\n      "title": "登录页面加载缓慢",\n      "status": "open",\n      "priority": "low"\n    }\n  ]\n}', name='query_tickets', id='34cb5f50-bd7c-4f7c-8ef5-457e1969af5a', tool_call_id='call_00_kOA1nMugCGlN1jSFiFGw9280')]}, runtime=Runtime(context=None, store=None, stream_writer=<function Pregel.stream.<locals>.stream_writer at 0x10680bb00>, heartbeat=<function _no_op_heartbeat at 0x10517c540>, previous=None, execution_info=ExecutionInfo(checkpoint_id='1f1ee146-8fc4-6014-8002-a91a12dd5b93', checkpoint_ns='model:b5a91e3b-85c0-7120-33bc-d2ce2ce43566', task_id='b5a91e3b-85c0-7120-33bc-d2ce2ce43566', thread_id=None, run_id=None, node_attempt=1, node_first_attempt_time=1796190685.331648), server_info=None, control=<langgraph.runtime.RunControl object at 0x1067f8610>), model_settings={})
+
+
+
+
+ModelRequest(model=ChatDeepSeek(metadata={'lc_versions': {'langchain-core': '1.8.4', 'langchain': '1.5.2', 'langchain-openai': '1.8.5', 'langchain-deepseek': '1.2.1'}}, client=<openai.resources.chat.completions.completions.Completions object at 0x107573a10>, async_client=<openai.resources.chat.completions.completions.AsyncCompletions object at 0x107b5c590>, root_client=<openai.OpenAI object at 0x10744aba0>, root_async_client=<openai.AsyncOpenAI object at 0x107573b60>, model_name='deepseek-chat', model_kwargs={}, openai_api_key=SecretStr('**********'), stream_chunk_timeout=120.0, api_key=SecretStr('**********'), api_base='https://api.deepseek.com'), 
+messages=[HumanMessage(content='请帮我查一下tk2025012001工单的详细信息', additional_kwargs={}, response_metadata={}, id='ae2b7a37-b465-499a-bdb5-7c0a00bdb6bb')], 
+system_message=SystemMessage(content='你是一个助手，你可以查询工单系统的工单信息。', additional_kwargs={}, response_metadata={}), tool_choice=None, tools=[StructuredTool(name='query_tickets', description='查询工单系统，支持多条件筛选。\n\n此工具用于从工单管理系统中检索符合特定条件的工单信息。\n至少需要提供一个筛选条件，否则返回最近创建的工单。', args_schema=<class '__main__.TicketQueryInput'>, func=<function query_tickets at 0x107e09bc0>)], response_format=None, 
+state={'messages': [HumanMessage(content='请帮我查一下tk2025012001工单的详细信息', additional_kwargs={}, response_metadata={}, id='ae2b7a37-b465-499a-bdb5-7c0a00bdb6bb')]}, runtime=Runtime(context=None, store=None, stream_writer=<function Pregel.stream.<locals>.stream_writer at 0x107e0bd80>, heartbeat=<function _no_op_heartbeat at 0x105c48540>, previous=None, execution_info=ExecutionInfo(checkpoint_id='1f1ee22c-a004-6082-8000-685239008e86', checkpoint_ns='model:d869e26c-3bb4-d960-aef0-f3c481c0c3f2', task_id='d869e26c-3bb4-d960-aef0-f3c481c0c3f2', thread_id=None, run_id=None, node_attempt=1, node_first_attempt_time=1796196861.050987), server_info=None, control=<langgraph.runtime.RunControl object at 0x107dfa1a0>), model_settings={})
+	
