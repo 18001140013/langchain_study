@@ -1,0 +1,46 @@
+一、stream_mode="custom"
+
+{'type': '生成销售报告', 'message': '开始生成销售报告'}
+--------------------------------------------------
+开始库存分析...
+--------------------------------------------------
+{'type': '生成销售报告', 'message': '生成销售报告进度百分比：25%'}
+--------------------------------------------------
+检查当前库存量...
+--------------------------------------------------
+{'type': '生成销售报告', 'message': '生成销售报告进度百分比：50%'}
+--------------------------------------------------
+生成库存报告...
+--------------------------------------------------
+{'type': '生成销售报告', 'message': '生成销售报告进度百分比：75%'}
+--------------------------------------------------
+{'type': '生成销售报告', 'message': '报告生成完成'}
+--------------------------------------------------
+
+
+二、stream_mode=['custom','updates']  custom作为工具进度，进度完成后再返回最终 工具结果
+
+('updates', {'model': {'messages': [AIMessage(content='', additional_kwargs={}, response_metadata={'model': 'qwen3:8b', 'created_at': '2026-12-04T13:57:04.948102Z', 'done': True, 'done_reason': 'stop', 'total_duration': 29133998125, 'load_duration': 5664561792, 'prompt_eval_count': 156, 'prompt_eval_duration': 1344987000, 'eval_count': 244, 'eval_duration': 22105958000, 'logprobs': None, 'model_name': 'qwen3:8b', 'model_provider': 'ollama'}, id='lc_run--01a24157-b14f-72e4-9289-c7e14e84f139-0', tool_calls=[{'name': 'generate_sales_report', 'args': {'object': {}}, 'id': 'bab1dd78-ef7a-440b-99ec-f10a57356ee8', 'type': 'tool_call'}, {'name': 'generate_inventory_report', 'args': {'object': {}}, 'id': 'fff6b07b-4dc6-4b70-a2bb-b7cd10baae97', 'type': 'tool_call'}], invalid_tool_calls=[], usage_metadata={'input_tokens': 156, 'output_tokens': 244, 'total_tokens': 400})]}})
+--------------------------------------------------
+('custom', {'type': '生成销售报告', 'message': '开始生成销售报告'})
+--------------------------------------------------
+('custom', '开始库存分析...')
+--------------------------------------------------
+('custom', {'type': '生成销售报告', 'message': '生成销售报告进度百分比：25%'})
+--------------------------------------------------
+('custom', '检查当前库存量...')
+--------------------------------------------------
+('custom', '生成库存报告...')
+--------------------------------------------------
+('custom', {'type': '生成销售报告', 'message': '生成销售报告进度百分比：50%'})
+--------------------------------------------------
+('updates', {'tools': {'messages': [ToolMessage(content='当前库存量为10000件，库存充足，无异常', name='generate_inventory_report', id='e7d920c8-db7e-4976-a223-8f9e7bd5d3d2', tool_call_id='fff6b07b-4dc6-4b70-a2bb-b7cd10baae97')]}})
+--------------------------------------------------
+('custom', {'type': '生成销售报告', 'message': '生成销售报告进度百分比：75%'})
+--------------------------------------------------
+('custom', {'type': '生成销售报告', 'message': '报告生成完成'})
+--------------------------------------------------
+('updates', {'tools': {'messages': [ToolMessage(content='销售报告：总收入150万元，同比增长12%', name='generate_sales_report', id='a32bb9ae-eef4-4b81-9ce4-d2788f0e9ac1', tool_call_id='bab1dd78-ef7a-440b-99ec-f10a57356ee8')]}})
+--------------------------------------------------
+('updates', {'model': {'messages': [AIMessage(content='销售报告生成完成：  \n- 总收入：150万元  \n- 同比增长：12%  \n\n库存报告生成完成：  \n- 当前库存量：10000件  \n- 库存状态：充足，无异常  \n\n如需进一步分析或可视化数据，请随时告知！', additional_kwargs={}, response_metadata={'model': 'qwen3:8b', 'created_at': '2026-12-04T13:57:37.844464Z', 'done': True, 'done_reason': 'stop', 'total_duration': 31345238042, 'load_duration': 9077750, 'prompt_eval_count': 244, 'prompt_eval_duration': 831274000, 'eval_count': 343, 'eval_duration': 30483692000, 'logprobs': None, 'model_name': 'qwen3:8b', 'model_provider': 'ollama'}, id='lc_run--01a24158-293c-7024-9318-90e7e653b177-0', tool_calls=[], invalid_tool_calls=[], usage_metadata={'input_tokens': 244, 'output_tokens': 343, 'total_tokens': 587})]}})
+--------------------------------------------------

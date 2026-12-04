@@ -1,0 +1,19 @@
+检查点：
+
+{
+
+'config': {'configurable': {'checkpoint_ns': '', 'thread_id': 'session01', 'checkpoint_id': '1f1efe33-019a-6eb4-8002-e93fe4c69c50'}}, 
+
+'parent_config': {'configurable': {'checkpoint_ns': '', 'thread_id': 'session01', 'checkpoint_id': '1f1efe33-018a-65f0-8001-94c74103d61f'}}, '
+
+values': {
+	'messages': [
+		HumanMessage(content='查询客户ID为 CUST123456 的完整信息和可用优惠', additional_kwargs={}, response_metadata={}, id='05b5c150-f4a4-4a12-965b-c05e22cc6ac5'), 
+		AIMessage(content='', additional_kwargs={}, response_metadata={'model': 'qwen3:8b', 'created_at': '2026-12-04T13:04:06.865133Z', 'done': True, 'done_reason': 'stop', 'total_duration': 31572518458, 'load_duration': 5119132000, 'prompt_eval_count': 315, 'prompt_eval_duration': 2900405000, 'eval_count': 261, 'eval_duration': 23538097000, 'logprobs': None, 'model_name': 'qwen3:8b', 'model_provider': 'ollama'}, id='lc_run--01a24127-295f-744c-9fd0-b8df76bb88cb-0', tool_calls=[{'name': 'query_customer_data', 'args': {'customer_id': 'CUST123456'}, 'id': '297c0f43-3e67-4a7e-be2d-f057797b6e1d', 'type': 'tool_call'}, {'name': 'get_current_promotions', 'args': {}, 'id': '300eada8-ff83-4f07-8d80-a187c73f3228', 'type': 'tool_call'}], invalid_tool_calls=[], usage_metadata={'input_tokens': 315, 'output_tokens': 261, 'total_tokens': 576}), 
+		ToolMessage(content='{"name": "张三", "level": "VIP", "join_date": "2023-01-15"}', name='query_customer_data', id='d96cfae1-8b73-4909-8eb7-a530aeee8ebe', tool_call_id='297c0f43-3e67-4a7e-be2d-f057797b6e1d'), 
+		ToolMessage(content='{"promotions": ["老用户优惠", "会员专属折扣"], "valid_until": "2027-01-31"}', name='get_current_promotions', id='882e4b19-e92c-4280-a36e-27b9d4053540', tool_call_id='300eada8-ff83-4f07-8d80-a187c73f3228')]
+}, 
+
+'metadata': {'source': 'loop', 'step': 2, 'parents': {}}, 'next': ['model'], 'tasks': [{'id': '93c43d4f-4cde-b1e8-ceb5-0c7f8b0c9a9a', 'name': 'model', 'interrupts': (), 'state': None}]
+
+}
