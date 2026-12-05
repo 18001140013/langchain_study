@@ -112,7 +112,7 @@ def get_product_inventory(runtime: ToolRuntime[UserInfo, ProductInfo]) -> Invent
 
 
 @after_model
-def set_agent_state(state: AgentState, runtime: Runtime) -> Dict[str, Any] | None:
+def set_agent_state(state: ProductInfo, runtime: Runtime) -> Dict[str, Any] | None:
     """
     这里可以去设置｜修改状态值
     :param state:
@@ -124,7 +124,7 @@ def set_agent_state(state: AgentState, runtime: Runtime) -> Dict[str, Any] | Non
     if "structured_response" not in state:
         return None
 
-    # print("AgentState:", type(AgentState))  # <class 'typing_extensions._TypedDictMeta'>
+    print("AgentState:", type(AgentState))  # <class 'typing_extensions._TypedDictMeta'>
     # print('------' * 30)
     # print(state)
 
@@ -151,19 +151,27 @@ agent = create_agent(model=deepseek_llm,
 config = {"configurable": {"thread_id": "session_123"}}
 
 # 1
-response1 = agent.invoke(input={"messages": [{"role": "user", "content": "查询order_001订单信息"}]}, config=config)
+response1 = agent.invoke(input=
+# 调用 Agent时，传入自定义状态
+{
+    "messages": [{"role": "user", "content": "查询order_001订单信息"}],
+    "product_id": "order_003",
+    "product_name": "三星显示器",
+},
+    config=config)
 print('------' * 30)
 print(response1['structured_response'])
-
-# 内存状态值
-final_state = agent.get_state(config=config)  # 对象StateSnapshot
-print('------' * 30)
-print("内存状态值 product_name 状态:", final_state.values["product_name"])
 
 # 2
 response2 = agent.invoke(input={"messages": [{"role": "user", "content": "目前库存多少?"}]}, config=config)
 print('------' * 30)
 print(response2['structured_response'])
+
+# 状态存储
+final_state = agent.get_state(config=config)  # 对象StateSnapshot
+print('------' * 30)
+print("最终状态值 product_name 状态:", final_state.values["product_name"])
+print("最终状态值 product_id 状态:", final_state.values["product_id"])
 
 # 多有对话遍历
 # for message in response2['messages']:
