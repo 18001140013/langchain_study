@@ -1,0 +1,38 @@
+// 拒绝前：
+GraphOutput(
+	value={
+			'messages': [
+				HumanMessage(content='请删除用户 user1 的所有数据记录', additional_kwargs={}, response_metadata={}, id='d3beef48-f8e9-4937-a3fa-9d24c6ba62f7'), 
+				
+				AIMessage(content="I'll help you delete all data records for user1. First, let me query the user information.", additional_kwargs={'refusal': None}, response_metadata={'token_usage': {'completion_tokens': 60, 'prompt_tokens': 352, 'total_tokens': 412, 'completion_tokens_details': None, 'prompt_tokens_details': {'audio_tokens': None, 'cache_write_tokens': None, 'cached_tokens': 0, 'image_tokens': None, 'text_tokens': None}, 'prompt_cache_hit_tokens': 0, 'prompt_cache_miss_tokens': 352}, 'model_provider': 'deepseek', 'model_name': 'deepseek-flash', 'system_fingerprint': 'bc19ba97cbe016479903222bb1578db6', 'id': '4dd9652c-833f-4b4e-a48e-803442afc6e5', 'finish_reason': 'tool_calls', 'logprobs': None, 'normalized_finish_reason': 'tool_call'}, id='lc_run--01a25ee6-4e89-7294-a96e-a344a7c630d1-0', tool_calls=[{'name': 'query_user_info', 'args': {'user_id': 'user1'}, 'id': 'call_00_UubyeuSaqhXRJC1rRcTP0089', 'type': 'tool_call'}], invalid_tool_calls=[], usage_metadata={'input_tokens': 352, 'output_tokens': 60, 'total_tokens': 412, 'input_token_details': {'cache_read': 0}, 'output_token_details': {}}),
+				
+				ToolMessage(content='用户 user1 共有订单23笔，账户余额¥520.00。', name='query_user_info', id='a778acef-cf48-4730-852d-b8c91fc104fe', tool_call_id='call_00_UubyeuSaqhXRJC1rRcTP0089'), 
+				
+				AIMessage(content='I found the user information. Now let me delete all data records for user1.', additional_kwargs={'refusal': None}, response_metadata={'token_usage': {'completion_tokens': 56, 'prompt_tokens': 439, 'total_tokens': 495, 'completion_tokens_details': None, 'prompt_tokens_details': {'audio_tokens': None, 'cache_write_tokens': None, 'cached_tokens': 256, 'image_tokens': None, 'text_tokens': None}, 'prompt_cache_hit_tokens': 256, 'prompt_cache_miss_tokens': 183}, 'model_provider': 'deepseek', 'model_name': 'deepseek-flash', 'system_fingerprint': 'bc19ba97cbe016479903222bb1578db6', 'id': '8523f244-b236-48d3-b53f-e60e69546219', 'finish_reason': 'tool_calls', 'logprobs': None, 'normalized_finish_reason': 'tool_call'}, id='lc_run--01a25ee6-52de-775d-aadc-017fd8af794c-0', tool_calls=[{'name': 'delete_user_info', 'args': {'user_id': 'user1'}, 'id': 'call_00_X0CmofRqgQa1tdiR4njQ2631', 'type': 'tool_call'}], invalid_tool_calls=[], usage_metadata={'input_tokens': 439, 'output_tokens': 56, 'total_tokens': 495, 'input_token_details': {'cache_read': 256}, 'output_token_details': {}})
+			]
+		}, 
+		interrupts=(Interrupt(value={'action_requests': [{'name': 'delete_user_info', 'args': {'user_id': 'user1'}, 'description': '请确认是否删除用户数据?'}], 'review_configs': [{'action_name': 'delete_user_info', 'allowed_decisions': ['approve', 'reject']}]}, id='04bec6a8034535d91a6c0ff092a82f92', response_schema=None),))
+
+
+// 拒绝后：reject 与 respond 区别：拒绝后工具不会调用，给了一个toolMessage 有个属性：status:error
+GraphOutput(
+	value={
+			'messages': [
+				HumanMessage(content='请删除用户 user1 的所有数据记录', additional_kwargs={}, response_metadata={}, id='d3beef48-f8e9-4937-a3fa-9d24c6ba62f7'), 
+				
+				AIMessage(content="I'll help you delete all data records for user1. First, let me query the user information.", additional_kwargs={'refusal': None}, response_metadata={'token_usage': {'completion_tokens': 60, 'prompt_tokens': 352, 'total_tokens': 412, 'completion_tokens_details': None, 'prompt_tokens_details': {'audio_tokens': None, 'cache_write_tokens': None, 'cached_tokens': 0, 'image_tokens': None, 'text_tokens': None}, 'prompt_cache_hit_tokens': 0, 'prompt_cache_miss_tokens': 352}, 'model_provider': 'deepseek', 'model_name': 'deepseek-flash', 'system_fingerprint': 'bc19ba97cbe016479903222bb1578db6', 'id': '4dd9652c-833f-4b4e-a48e-803442afc6e5', 'finish_reason': 'tool_calls', 'logprobs': None, 'normalized_finish_reason': 'tool_call'}, id='lc_run--01a25ee6-4e89-7294-a96e-a344a7c630d1-0', tool_calls=[{'name': 'query_user_info', 'args': {'user_id': 'user1'}, 'id': 'call_00_UubyeuSaqhXRJC1rRcTP0089', 'type': 'tool_call'}], invalid_tool_calls=[], usage_metadata={'input_tokens': 352, 'output_tokens': 60, 'total_tokens': 412, 'input_token_details': {'cache_read': 0}, 'output_token_details': {}}), 
+				
+				ToolMessage(content='用户 user1 共有订单23笔，账户余额¥520.00。', name='query_user_info', id='a778acef-cf48-4730-852d-b8c91fc104fe', tool_call_id='call_00_UubyeuSaqhXRJC1rRcTP0089'), 
+				
+				AIMessage(content='I found the user information. Now let me delete all data records for user1.', additional_kwargs={'refusal': None}, response_metadata={'token_usage': {'completion_tokens': 56, 'prompt_tokens': 439, 'total_tokens': 495, 'completion_tokens_details': None, 'prompt_tokens_details': {'audio_tokens': None, 'cache_write_tokens': None, 'cached_tokens': 256, 'image_tokens': None, 'text_tokens': None}, 'prompt_cache_hit_tokens': 256, 'prompt_cache_miss_tokens': 183}, 'model_provider': 'deepseek', 'model_name': 'deepseek-flash', 'system_fingerprint': 'bc19ba97cbe016479903222bb1578db6', 'id': '8523f244-b236-48d3-b53f-e60e69546219', 'finish_reason': 'tool_calls', 'logprobs': None, 'normalized_finish_reason': 'tool_call'}, id='lc_run--01a25ee6-52de-775d-aadc-017fd8af794c-0', tool_calls=[{'name': 'delete_user_info', 'args': {'user_id': 'user1'}, 'id': 'call_00_X0CmofRqgQa1tdiR4njQ2631', 'type': 'tool_call'}], invalid_tool_calls=[], usage_metadata={'input_tokens': 439, 'output_tokens': 56, 'total_tokens': 495, 'input_token_details': {'cache_read': 256}, 'output_token_details': {}}), 
+				
+				ToolMessage(content='用户拒绝了该操作，原因：数据不太对', name='delete_user_info', id='efbf50c7-7626-4501-ba42-80d0245f8ad5', tool_call_id='call_00_X0CmofRqgQa1tdiR4njQ2631', status='error'),
+				
+				 AIMessage(content='操作已取消。用户拒绝了删除操作，原因是"数据不太对"。\n\n以下是我查询到的用户 user1 的信息：\n- 订单：23笔\n- 账户余额：¥520.00\n\n由于用户对查询到的数据有疑虑，删除操作未执行。请核实数据是否正确，如有需要再行处理。', additional_kwargs={'refusal': None}, response_metadata={'token_usage': {'completion_tokens': 68, 'prompt_tokens': 517, 'total_tokens': 585, 'completion_tokens_details': None, 'prompt_tokens_details': {'audio_tokens': None, 'cache_write_tokens': None, 'cached_tokens': 256, 'image_tokens': None, 'text_tokens': None}, 'prompt_cache_hit_tokens': 256, 'prompt_cache_miss_tokens': 261}, 'model_provider': 'deepseek', 'model_name': 'deepseek-flash', 'system_fingerprint': 'bc19ba97cbe016479903222bb1578db6', 'id': '7e0a4012-1049-4018-93a7-0066350f64c4', 'finish_reason': 'stop', 'logprobs': None, 'normalized_finish_reason': 'stop'}, id='lc_run--01a25ee6-8f29-720b-9677-018708372fdc-0', tool_calls=[], invalid_tool_calls=[], usage_metadata={'input_tokens': 517, 'output_tokens': 68, 'total_tokens': 585, 'input_token_details': {'cache_read': 256}, 'output_token_details': {}})
+				]
+			}, 
+			interrupts=())
+			
+			
+			
+			

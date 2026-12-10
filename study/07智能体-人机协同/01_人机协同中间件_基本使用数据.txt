@@ -1,0 +1,62 @@
+
+//中断后
+GraphOutput(
+	value={
+		'messages': [
+			HumanMessage(content='首先给我查询北京天气，然后读取a.txt文件，最后再给我删除这个文件', additional_kwargs={}, response_metadata={}, id='e0b4b485-f815-4ba8-850c-388e8f34415d'), 
+			
+			AIMessage(content='我来按顺序帮你完成这三件事。', additional_kwargs={'refusal': None}, response_metadata={'token_usage': {'completion_tokens': 45, 'prompt_tokens': 384, 'total_tokens': 429, 'completion_tokens_details': None, 'prompt_tokens_details': {'audio_tokens': None, 'cache_write_tokens': None, 'cached_tokens': 0, 'image_tokens': None, 'text_tokens': None}, 'prompt_cache_hit_tokens': 0, 'prompt_cache_miss_tokens': 384}, 'model_provider': 'deepseek', 'model_name': 'deepseek-flash', 'system_fingerprint': 'bc19ba97cbe016479903222bb1578db6', 'id': '52e81184-2e4c-44d5-964b-bbab2c911a8e', 'finish_reason': 'tool_calls', 'logprobs': None, 'normalized_finish_reason': 'tool_call'}, id='lc_run--01a25b3a-bca0-7600-96bc-6b469c899431-0', tool_calls=[{'name': 'get_weather', 'args': {'city': '北京'}, 'id': 'call_00_tDmG9VaIBMgdFWvgALKG8195', 'type': 'tool_call'}], invalid_tool_calls=[], usage_metadata={'input_tokens': 384, 'output_tokens': 45, 'total_tokens': 429, 'input_token_details': {'cache_read': 0}, 'output_token_details': {}}), 
+			
+			ToolMessage(content='北京的天气为晴朗，25°C。', name='get_weather', id='e40a92fd-5949-4111-8434-24c0e72448be', tool_call_id='call_00_tDmG9VaIBMgdFWvgALKG8195'), 
+			
+			AIMessage(content='北京天气已查到：**晴朗，25°C**。\n\n接下来读取 a.txt 文件：', additional_kwargs={'refusal': None}, response_metadata={'token_usage': {'completion_tokens': 58, 'prompt_tokens': 449, 'total_tokens': 507, 'completion_tokens_details': None, 'prompt_tokens_details': {'audio_tokens': None, 'cache_write_tokens': None, 'cached_tokens': 256, 'image_tokens': None, 'text_tokens': None}, 'prompt_cache_hit_tokens': 256, 'prompt_cache_miss_tokens': 193}, 'model_provider': 'deepseek', 'model_name': 'deepseek-flash', 'system_fingerprint': 'bc19ba97cbe016479903222bb1578db6', 'id': '7a361ef2-945b-4499-9eaa-9af9f30698bd', 'finish_reason': 'tool_calls', 'logprobs': None, 'normalized_finish_reason': 'tool_call'}, id='lc_run--01a25b3a-bed8-77dd-bd45-f1bbfbdfc492-0', tool_calls=[{'name': 'read_file', 'args': {'file_path': 'a.txt'}, 'id': 'call_00_vX6rgfORdgw5hu60oT7B2769', 'type': 'tool_call'}], invalid_tool_calls=[], usage_metadata={'input_tokens': 449, 'output_tokens': 58, 'total_tokens': 507, 'input_token_details': {'cache_read': 256}, 'output_token_details': {}}), 
+			
+			ToolMessage(content='文件 a.txt 已成功读取！', name='read_file', id='1a901f2e-8ea0-4a00-bdfd-2ce08256a821', tool_call_id='call_00_vX6rgfORdgw5hu60oT7B2769'), 
+			
+			AIMessage(content='文件已读取完毕。现在删除这个文件：', additional_kwargs={'refusal': None}, response_metadata={'token_usage': {'completion_tokens': 48, 'prompt_tokens': 527, 'total_tokens': 575, 'completion_tokens_details': None, 'prompt_tokens_details': {'audio_tokens': None, 'cache_write_tokens': None, 'cached_tokens': 384, 'image_tokens': None, 'text_tokens': None}, 'prompt_cache_hit_tokens': 384, 'prompt_cache_miss_tokens': 143}, 'model_provider': 'deepseek', 'model_name': 'deepseek-flash', 'system_fingerprint': 'bc19ba97cbe016479903222bb1578db6', 'id': '5147b659-c9f7-4bbb-a5e0-e6617246c5a3', 'finish_reason': 'tool_calls', 'logprobs': None, 'normalized_finish_reason': 'tool_call'}, id='lc_run--01a25b3a-c12a-728f-b66d-f8dc95124ce1-0', tool_calls=[{'name': 'delete_file', 'args': {'file_path': 'a.txt'}, 'id': 'call_00_iUOWg0nkvaWmGs07VCW20890', 'type': 'tool_call'}], invalid_tool_calls=[], usage_metadata={'input_tokens': 527, 'output_tokens': 48, 'total_tokens': 575, 'input_token_details': {'cache_read': 384}, 'output_token_details': {}})
+		]
+	}, 
+		interrupts=(
+			Interrupt(
+				value={
+					'action_requests': [
+						{'name': 'delete_file', 'args': {'file_path': 'a.txt'}, 'description': "需要人工确认：是否确认删除文件\n\nTool: delete_file\nArgs: {'file_path': 'a.txt'}"}
+					], 
+					'review_configs': [
+						{'action_name': 'delete_file', 'allowed_decisions': ['approve', 'edit', 'reject', 'respond']}
+					]
+				}, 
+				id='349f762a43105bd3a0c0f50cfebd5a16', 
+				response_schema=None
+			),
+		)
+)
+
+
+
+// 允许后
+GraphOutput(
+	value={
+		'messages': [
+			HumanMessage(content='首先给我查询北京天气，然后读取a.txt文件，最后再给我删除这个文件', additional_kwargs={}, response_metadata={}, id='e0b4b485-f815-4ba8-850c-388e8f34415d'), 
+			
+			AIMessage(content='我来按顺序帮你完成这三件事。', additional_kwargs={'refusal': None}, response_metadata={'token_usage': {'completion_tokens': 45, 'prompt_tokens': 384, 'total_tokens': 429, 'completion_tokens_details': None, 'prompt_tokens_details': {'audio_tokens': None, 'cache_write_tokens': None, 'cached_tokens': 0, 'image_tokens': None, 'text_tokens': None}, 'prompt_cache_hit_tokens': 0, 'prompt_cache_miss_tokens': 384}, 'model_provider': 'deepseek', 'model_name': 'deepseek-flash', 'system_fingerprint': 'bc19ba97cbe016479903222bb1578db6', 'id': '52e81184-2e4c-44d5-964b-bbab2c911a8e', 'finish_reason': 'tool_calls', 'logprobs': None, 'normalized_finish_reason': 'tool_call'}, id='lc_run--01a25b3a-bca0-7600-96bc-6b469c899431-0', tool_calls=[{'name': 'get_weather', 'args': {'city': '北京'}, 'id': 'call_00_tDmG9VaIBMgdFWvgALKG8195', 'type': 'tool_call'}], invalid_tool_calls=[], usage_metadata={'input_tokens': 384, 'output_tokens': 45, 'total_tokens': 429, 'input_token_details': {'cache_read': 0}, 'output_token_details': {}}), 
+			
+			ToolMessage(content='北京的天气为晴朗，25°C。', name='get_weather', id='e40a92fd-5949-4111-8434-24c0e72448be', tool_call_id='call_00_tDmG9VaIBMgdFWvgALKG8195'), 
+			
+			AIMessage(content='北京天气已查到：**晴朗，25°C**。\n\n接下来读取 a.txt 文件：', additional_kwargs={'refusal': None}, response_metadata={'token_usage': {'completion_tokens': 58, 'prompt_tokens': 449, 'total_tokens': 507, 'completion_tokens_details': None, 'prompt_tokens_details': {'audio_tokens': None, 'cache_write_tokens': None, 'cached_tokens': 256, 'image_tokens': None, 'text_tokens': None}, 'prompt_cache_hit_tokens': 256, 'prompt_cache_miss_tokens': 193}, 'model_provider': 'deepseek', 'model_name': 'deepseek-flash', 'system_fingerprint': 'bc19ba97cbe016479903222bb1578db6', 'id': '7a361ef2-945b-4499-9eaa-9af9f30698bd', 'finish_reason': 'tool_calls', 'logprobs': None, 'normalized_finish_reason': 'tool_call'}, id='lc_run--01a25b3a-bed8-77dd-bd45-f1bbfbdfc492-0', tool_calls=[{'name': 'read_file', 'args': {'file_path': 'a.txt'}, 'id': 'call_00_vX6rgfORdgw5hu60oT7B2769', 'type': 'tool_call'}], invalid_tool_calls=[], usage_metadata={'input_tokens': 449, 'output_tokens': 58, 'total_tokens': 507, 'input_token_details': {'cache_read': 256}, 'output_token_details': {}}), 
+			
+			ToolMessage(content='文件 a.txt 已成功读取！', name='read_file', id='1a901f2e-8ea0-4a00-bdfd-2ce08256a821', tool_call_id='call_00_vX6rgfORdgw5hu60oT7B2769'), 
+			
+			AIMessage(content='文件已读取完毕。现在删除这个文件：', additional_kwargs={'refusal': None}, response_metadata={'token_usage': {'completion_tokens': 48, 'prompt_tokens': 527, 'total_tokens': 575, 'completion_tokens_details': None, 'prompt_tokens_details': {'audio_tokens': None, 'cache_write_tokens': None, 'cached_tokens': 384, 'image_tokens': None, 'text_tokens': None}, 'prompt_cache_hit_tokens': 384, 'prompt_cache_miss_tokens': 143}, 'model_provider': 'deepseek', 'model_name': 'deepseek-flash', 'system_fingerprint': 'bc19ba97cbe016479903222bb1578db6', 'id': '5147b659-c9f7-4bbb-a5e0-e6617246c5a3', 'finish_reason': 'tool_calls', 'logprobs': None, 'normalized_finish_reason': 'tool_call'}, id='lc_run--01a25b3a-c12a-728f-b66d-f8dc95124ce1-0', tool_calls=[{'name': 'delete_file', 'args': {'file_path': 'a.txt'}, 'id': 'call_00_iUOWg0nkvaWmGs07VCW20890', 'type': 'tool_call'}], invalid_tool_calls=[], usage_metadata={'input_tokens': 527, 'output_tokens': 48, 'total_tokens': 575, 'input_token_details': {'cache_read': 384}, 'output_token_details': {}}), 
+			
+			ToolMessage(content='文件 a.txt 已成功删除！', name='delete_file', id='69f2987e-77eb-439b-b242-f116a4c965fd', tool_call_id='call_00_iUOWg0nkvaWmGs07VCW20890'), 
+			
+			AIMessage(content='三件事都已完成，汇总如下：\n\n1. **北京天气**：晴朗，25°C ☀️\n2. **读取 a.txt**：已成功读取\n3. **删除 a.txt**：已成功删除 ✅\n\n需要我再帮你做别的吗？', additional_kwargs={'refusal': None}, response_metadata={'token_usage': {'completion_tokens': 56, 'prompt_tokens': 595, 'total_tokens': 651, 'completion_tokens_details': None, 'prompt_tokens_details': {'audio_tokens': None, 'cache_write_tokens': None, 'cached_tokens': 384, 'image_tokens': None, 'text_tokens': None}, 'prompt_cache_hit_tokens': 384, 'prompt_cache_miss_tokens': 211}, 'model_provider': 'deepseek', 'model_name': 'deepseek-flash', 'system_fingerprint': 'bc19ba97cbe016479903222bb1578db6', 'id': '276c1776-b1f7-431a-9f52-2efba2cc893f', 'finish_reason': 'stop', 'logprobs': None, 'normalized_finish_reason': 'stop'}, id='lc_run--01a25b3a-c351-762a-b217-067558d82224-0', tool_calls=[], invalid_tool_calls=[], usage_metadata={'input_tokens': 595, 'output_tokens': 56, 'total_tokens': 651, 'input_token_details': {'cache_read': 384}, 'output_token_details': {}})
+			]
+		},
+		interrupts=()
+	)
+	
+	
+	

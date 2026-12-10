@@ -1,0 +1,49 @@
+// 审批前：
+GraphOutput(
+	value={
+		'messages': 
+			[
+			HumanMessage(content='订单服务（order-service）在 production 环境出现大量超时错误，请立即执行以下三个操作：\n1）重启[production 环境]环境的[订单服务]；\n2）给[运维告警群]发送通知，标题[订单服务紧急重启]，内容[因超时率过高，正在重启订单服务]；\n3）把配置项[order.max_retry]改成 5。\n这三个操作现在一起执行，不要逐个处理。', additional_kwargs={}, response_metadata={}, id='6cdaf8a7-be36-40a1-b543-0a8f0d57eccb'), 
+			
+			AIMessage(content='我将同时执行这三个操作。', additional_kwargs={'refusal': None}, response_metadata={'token_usage': {'completion_tokens': 187, 'prompt_tokens': 574, 'total_tokens': 761, 'completion_tokens_details': None, 'prompt_tokens_details': {'audio_tokens': None, 'cache_write_tokens': None, 'cached_tokens': 384, 'image_tokens': None, 'text_tokens': None}, 'prompt_cache_hit_tokens': 384, 'prompt_cache_miss_tokens': 190}, 'model_provider': 'deepseek', 'model_name': 'deepseek-flash', 'system_fingerprint': 'bc19ba97cbe016479903222bb1578db6', 'id': '773e33b7-5cb2-44f3-9024-b3ee5e46008e', 'finish_reason': 'tool_calls', 'logprobs': None, 'normalized_finish_reason': 'tool_call'}, id='lc_run--01a25f52-d803-7558-9009-85482de37d08-0', tool_calls=[{'name': 'restart_service', 'args': {'service_name': 'order-service', 'environment': 'production'}, 'id': 'call_00_7fiLocexvDf2irZHESuE7438', 'type': 'tool_call'}, {'name': 'send_notification', 'args': {'channel': '运维告警群', 'title': '订单服务紧急重启', 'content': '因超时率过高，正在重启订单服务'}, 'id': 'call_01_yozpGNszf8RWgdLY8QXZ9665', 'type': 'tool_call'}, {'name': 'update_config', 'args': {'config_key': 'order.max_retry', 'config_value': '5'}, 'id': 'call_02_ouYjKH0pgXPW2KlvOLHD1675', 'type': 'tool_call'}], invalid_tool_calls=[], usage_metadata={'input_tokens': 574, 'output_tokens': 187, 'total_tokens': 761, 'input_token_details': {'cache_read': 384}, 'output_token_details': {}})
+			]
+	},
+	interrupts=(
+		Interrupt(
+			value={
+				'action_requests': [
+						{'name': 'restart_service', 'args': {'service_name': 'order-service', 'environment': 'production'}, 'description': '敏感操作：重启生产服务，请确认是否继续执行？'}, 
+						{'name': 'send_notification', 'args': {'channel': '运维告警群', 'title': '订单服务紧急重启', 'content': '因超时率过高，正在重启订单服务'}, 'description': '敏感操作：向外发送通知，请确认是否继续行？'}, 
+						{'name': 'update_config', 'args': {'config_key': 'order.max_retry', 'config_value': '5'}, 'description': '敏感操作：修改系统配置，请确认是否继续执行？'}
+				], 
+				'review_configs': [
+						{'action_name': 'restart_service', 'allowed_decisions': ['approve', 'reject']}, 
+						{'action_name': 'send_notification', 'allowed_decisions': ['approve', 'reject']},
+						 {'action_name': 'update_config', 'allowed_decisions': ['approve', 'reject']}
+				]
+			}, 
+			id='bd0214b5d3504cac38ebc7dcb14965d7', 
+			response_schema=None
+		),
+	)
+)
+
+// 审批后：
+GraphOutput(
+		value={
+			'messages': [
+				HumanMessage(content='订单服务（order-service）在 production 环境出现大量超时错误，请立即执行以下三个操作：\n1）重启[production 环境]环境的[订单服务]；\n2）给[运维告警群]发送通知，标题[订单服务紧急重启]，内容[因超时率过高，正在重启订单服务]；\n3）把配置项[order.max_retry]改成 5。\n这三个操作现在一起执行，不要逐个处理。', additional_kwargs={}, response_metadata={}, id='6cdaf8a7-be36-40a1-b543-0a8f0d57eccb'), 
+				
+				AIMessage(content='我将同时执行这三个操作。', additional_kwargs={'refusal': None}, response_metadata={'token_usage': {'completion_tokens': 187, 'prompt_tokens': 574, 'total_tokens': 761, 'completion_tokens_details': None, 'prompt_tokens_details': {'audio_tokens': None, 'cache_write_tokens': None, 'cached_tokens': 384, 'image_tokens': None, 'text_tokens': None}, 'prompt_cache_hit_tokens': 384, 'prompt_cache_miss_tokens': 190}, 'model_provider': 'deepseek', 'model_name': 'deepseek-flash', 'system_fingerprint': 'bc19ba97cbe016479903222bb1578db6', 'id': '773e33b7-5cb2-44f3-9024-b3ee5e46008e', 'finish_reason': 'tool_calls', 'logprobs': None, 'normalized_finish_reason': 'tool_call'}, id='lc_run--01a25f52-d803-7558-9009-85482de37d08-0', tool_calls=[{'name': 'restart_service', 'args': {'service_name': 'order-service', 'environment': 'production'}, 'id': 'call_00_7fiLocexvDf2irZHESuE7438', 'type': 'tool_call'}, {'name': 'send_notification', 'args': {'channel': '运维告警群', 'title': '订单服务紧急重启', 'content': '因超时率过高，正在重启订单服务'}, 'id': 'call_01_yozpGNszf8RWgdLY8QXZ9665', 'type': 'tool_call'}, {'name': 'update_config', 'args': {'config_key': 'order.max_retry', 'config_value': '5'}, 'id': 'call_02_ouYjKH0pgXPW2KlvOLHD1675', 'type': 'tool_call'}], invalid_tool_calls=[], usage_metadata={'input_tokens': 574, 'output_tokens': 187, 'total_tokens': 761, 'input_token_details': {'cache_read': 384}, 'output_token_details': {}}), 
+				
+				ToolMessage(content='原因1', name='restart_service', id='be0a8af3-92b8-4893-a68c-a04c0ca302ee', tool_call_id='call_00_7fiLocexvDf2irZHESuE7438', status='error'),
+				
+				ToolMessage(content='原因2', name='send_notification', id='c22d05ac-07a1-471c-bbca-8ea6dd9a54c4', tool_call_id='call_01_yozpGNszf8RWgdLY8QXZ9665', status='error'), 
+				
+				ToolMessage(content='原因3', name='update_config', id='baff4988-26a6-41ed-bcbc-d86852b50aab', tool_call_id='call_02_ouYjKH0pgXPW2KlvOLHD1675', status='error'), 
+				
+				AIMessage(content='三个操作已同时发起，但返回的结果都不是预期内容，只有占位性的「原因1」「原因2」「原因3」，无法确认任何一项真正生效。请先看下面的执行情况：\n\n| # | 操作 | 目标 | 返回结果 | 状态 |\n|---|------|------|----------|------|\n| 1 | 重启服务 | order-service @ production | 原因1 | ⚠️ 未确认 |\n| 2 | 发送通知 | 运维告警群 | 原因2 | ⚠️ 未确认 |\n| 3 | 更新配置 | order.max_retry = 5 | 原因3 | ⚠️ 未确认 |\n\n**风险提示（需要你确认后再决定）：**\n\n1. **生产环境重启**是高风险操作，而且这三个动作之间还有依赖关系：如果配置项 `order.max_retry` 的修改需要重启才生效，那么「先重启、后改配置」的顺序会导致新配置没有加载；如果配置是热加载的，那么重启会打断正在处理的请求，反而可能短时间内加剧超时。建议先确认配置的加载方式，再决定执行顺序。\n2. **在重启前先确认状态**：建议先查询 order-service 当前的运行状态和实际超时率，确认故障是不是由这个服务本身引起的（比如是不是下游依赖或数据库连接池耗尽导致的），避免做不必要的重启。\n3. **通知内容**里「正在重启」的表述，如果重启并未真正执行，会误导群里值班同事，造成误判。\n\n**建议的下一步**，请告知你希望我怎么处理：\n\n- 方案 A：我重新单独执行每个操作，并逐个核对返回结果（重试）；\n- 方案 B：先执行 `query_service_status("order-service")` 采集状态，再按「改配置 → 重启 → 通知」的顺序执行；\n- 方案 C：由你直接确认新的配置值和执行顺序后，我按指定顺序串行执行。\n\n另外请确认一下：`order.max_retry` 从原值改成 5，是否属于预期内的调整？把重试次数调高，会在下游已经过载时进一步放大流量，请谨慎评估。', additional_kwargs={'refusal': None}, response_metadata={'token_usage': {'completion_tokens': 467, 'prompt_tokens': 795, 'total_tokens': 1262, 'completion_tokens_details': None, 'prompt_tokens_details': {'audio_tokens': None, 'cache_write_tokens': None, 'cached_tokens': 640, 'image_tokens': None, 'text_tokens': None}, 'prompt_cache_hit_tokens': 640, 'prompt_cache_miss_tokens': 155}, 'model_provider': 'deepseek', 'model_name': 'deepseek-flash', 'system_fingerprint': 'bc19ba97cbe016479903222bb1578db6', 'id': '5891185a-fd6f-423e-8592-2f9756f0e367', 'finish_reason': 'stop', 'logprobs': None, 'normalized_finish_reason': 'stop'}, id='lc_run--01a25f53-d903-705e-8e56-3933667417bb-0', tool_calls=[], invalid_tool_calls=[], usage_metadata={'input_tokens': 795, 'output_tokens': 467, 'total_tokens': 1262, 'input_token_details': {'cache_read': 640}, 'output_token_details': {}}
+				)
+				]
+			},
+		interrupts=())

@@ -1,0 +1,45 @@
+// 编辑前：
+GraphOutput(
+	value={
+			'messages': [
+				HumanMessage(content='给 P001 和 P002 打5折', additional_kwargs={}, response_metadata={}, id='f7dbea8d-2c23-4acc-b626-c17bd615d5e8'), 
+				
+				AIMessage(content="I'll query both products first, then apply the discount.", additional_kwargs={'refusal': None}, response_metadata={'token_usage': {'completion_tokens': 80, 'prompt_tokens': 491, 'total_tokens': 571, 'completion_tokens_details': None, 'prompt_tokens_details': {'audio_tokens': None, 'cache_write_tokens': None, 'cached_tokens': 0, 'image_tokens': None, 'text_tokens': None}, 'prompt_cache_hit_tokens': 0, 'prompt_cache_miss_tokens': 491}, 'model_provider': 'deepseek', 'model_name': 'deepseek-flash', 'system_fingerprint': 'bc19ba97cbe016479903222bb1578db6', 'id': '4f688e25-4ebe-4617-a7cc-0dac6fb8f593', 'finish_reason': 'tool_calls', 'logprobs': None, 'normalized_finish_reason': 'tool_call'}, id='lc_run--01a25edc-34ac-76f9-a310-8639a84b6a57-0', tool_calls=[{'name': 'query_product', 'args': {'product_id': 'P001'}, 'id': 'call_00_fVQR1971QMtgrUzHa3kd6210', 'type': 'tool_call'}, {'name': 'query_product', 'args': {'product_id': 'P002'}, 'id': 'call_01_ra8BsJykhyfQUPXOfeOn8611', 'type': 'tool_call'}], invalid_tool_calls=[], usage_metadata={'input_tokens': 491, 'output_tokens': 80, 'total_tokens': 571, 'input_token_details': {'cache_read': 0}, 'output_token_details': {}}), 
+				
+				ToolMessage(content='AirPods Pro 当前售价 ¥1000', name='query_product', id='0e489e23-edf6-4404-8beb-3a24c6fffaca', tool_call_id='call_00_fVQR1971QMtgrUzHa3kd6210'), 
+				
+				ToolMessage(content='iPhone 15 当前售价 ¥2000', name='query_product', id='bbddde4e-0f6e-4547-9462-1c84f01d99d2', tool_call_id='call_01_ra8BsJykhyfQUPXOfeOn8611'), 
+				
+				AIMessage(content='', additional_kwargs={'refusal': None}, response_metadata={'token_usage': {'completion_tokens': 67, 'prompt_tokens': 610, 'total_tokens': 677, 'completion_tokens_details': None, 'prompt_tokens_details': {'audio_tokens': None, 'cache_write_tokens': None, 'cached_tokens': 384, 'image_tokens': None, 'text_tokens': None}, 'prompt_cache_hit_tokens': 384, 'prompt_cache_miss_tokens': 226}, 'model_provider': 'deepseek', 'model_name': 'deepseek-flash', 'system_fingerprint': 'bc19ba97cbe016479903222bb1578db6', 'id': 'd86e615e-e617-44d7-a82b-91b4b080146a', 'finish_reason': 'tool_calls', 'logprobs': None, 'normalized_finish_reason': 'tool_call'}, id='lc_run--01a25edc-3b0b-72c7-8b7e-999208fd67e3-0', tool_calls=[{'name': 'batch_update_discount', 'args': {'product_ids': ['P001', 'P002'], 'discount_rate': 0.5}, 'id': 'call_00_6TJAH0Gd4IQN9IA95ANW5786', 'type': 'tool_call'}], invalid_tool_calls=[], usage_metadata={'input_tokens': 610, 'output_tokens': 67, 'total_tokens': 677, 'input_token_details': {'cache_read': 384}, 'output_token_details': {}})
+				]
+			}, 
+			interrupts=(
+				Interrupt(
+					value={
+						'action_requests': [{'name': 'batch_update_discount', 'args': {'product_ids': ['P001', 'P002'], 'discount_rate': 0.5}, 'description': '请确认批量折扣修改请求'}], 
+						'review_configs': [{'action_name': 'batch_update_discount', 'allowed_decisions': ['approve', 'edit', 'reject']}]}, id='c5c8307f27c1463befb71eba4fda1cfa', response_schema=None),
+				)
+			)
+
+
+// 编辑后：
+GraphOutput(
+	value={
+		'messages': [
+			HumanMessage(content='给 P001 和 P002 打5折', additional_kwargs={}, response_metadata={}, id='f7dbea8d-2c23-4acc-b626-c17bd615d5e8'), 
+			
+			AIMessage(content="I'll query both products first, then apply the discount.", additional_kwargs={'refusal': None}, response_metadata={'token_usage': {'completion_tokens': 80, 'prompt_tokens': 491, 'total_tokens': 571, 'completion_tokens_details': None, 'prompt_tokens_details': {'audio_tokens': None, 'cache_write_tokens': None, 'cached_tokens': 0, 'image_tokens': None, 'text_tokens': None}, 'prompt_cache_hit_tokens': 0, 'prompt_cache_miss_tokens': 491}, 'model_provider': 'deepseek', 'model_name': 'deepseek-flash', 'system_fingerprint': 'bc19ba97cbe016479903222bb1578db6', 'id': '4f688e25-4ebe-4617-a7cc-0dac6fb8f593', 'finish_reason': 'tool_calls', 'logprobs': None, 'normalized_finish_reason': 'tool_call'}, id='lc_run--01a25edc-34ac-76f9-a310-8639a84b6a57-0', tool_calls=[{'name': 'query_product', 'args': {'product_id': 'P001'}, 'id': 'call_00_fVQR1971QMtgrUzHa3kd6210', 'type': 'tool_call'}, {'name': 'query_product', 'args': {'product_id': 'P002'}, 'id': 'call_01_ra8BsJykhyfQUPXOfeOn8611', 'type': 'tool_call'}], invalid_tool_calls=[], usage_metadata={'input_tokens': 491, 'output_tokens': 80, 'total_tokens': 571, 'input_token_details': {'cache_read': 0}, 'output_token_details': {}}), 
+			
+			ToolMessage(content='AirPods Pro 当前售价 ¥1000', name='query_product', id='0e489e23-edf6-4404-8beb-3a24c6fffaca', tool_call_id='call_00_fVQR1971QMtgrUzHa3kd6210'), 
+			
+			ToolMessage(content='iPhone 15 当前售价 ¥2000', name='query_product', id='bbddde4e-0f6e-4547-9462-1c84f01d99d2', tool_call_id='call_01_ra8BsJykhyfQUPXOfeOn8611'), 
+			
+			AIMessage(content='', additional_kwargs={'refusal': None}, response_metadata={'token_usage': {'completion_tokens': 67, 'prompt_tokens': 610, 'total_tokens': 677, 'completion_tokens_details': None, 'prompt_tokens_details': {'audio_tokens': None, 'cache_write_tokens': None, 'cached_tokens': 384, 'image_tokens': None, 'text_tokens': None}, 'prompt_cache_hit_tokens': 384, 'prompt_cache_miss_tokens': 226}, 'model_provider': 'deepseek', 'model_name': 'deepseek-flash', 'system_fingerprint': 'bc19ba97cbe016479903222bb1578db6', 'id': 'd86e615e-e617-44d7-a82b-91b4b080146a', 'finish_reason': 'tool_calls', 'logprobs': None, 'normalized_finish_reason': 'tool_call'}, id='lc_run--01a25edc-3b0b-72c7-8b7e-999208fd67e3-0', tool_calls=[{'type': 'tool_call', 'name': 'batch_update_discount', 'args': {'product_ids': ['P003 0.1'], 'discount_rate': 0.1}, 'id': 'call_00_6TJAH0Gd4IQN9IA95ANW5786'}], invalid_tool_calls=[], usage_metadata={'input_tokens': 610, 'output_tokens': 67, 'total_tokens': 677, 'input_token_details': {'cache_read': 384}, 'output_token_details': {}}), 
+			
+			ToolMessage(content='折扣更新完成：\n', name='batch_update_discount', id='8de98b99-f124-4cde-b659-65b633b13f3d', tool_call_id='call_00_6TJAH0Gd4IQN9IA95ANW5786'), 
+			
+			AIMessage(content='已完成。折扣更新结果显示已执行完成。\n\n不过需要向您确认一点：我原本提交的是 P001、P002 打5折（0.5），但最终执行的参数是 P003、折扣率 0.1（1折）。按流程这属于人工审核调整后的结果，我直接接受并向您确认：**P003 已按 1 折更新**，而 P001 和 P002 并未修改。\n\n如果您实际希望的是 P001、P002 打5折，请告知，我可以重新为您处理。', additional_kwargs={'refusal': None}, response_metadata={'token_usage': {'completion_tokens': 115, 'prompt_tokens': 693, 'total_tokens': 808, 'completion_tokens_details': None, 'prompt_tokens_details': {'audio_tokens': None, 'cache_write_tokens': None, 'cached_tokens': 512, 'image_tokens': None, 'text_tokens': None}, 'prompt_cache_hit_tokens': 512, 'prompt_cache_miss_tokens': 181}, 'model_provider': 'deepseek', 'model_name': 'deepseek-flash', 'system_fingerprint': 'bc19ba97cbe016479903222bb1578db6', 'id': '11176610-96d6-4f51-b5e2-cc9c8335d531', 'finish_reason': 'stop', 'logprobs': None, 'normalized_finish_reason': 'stop'}, id='lc_run--01a25edc-e6d9-760a-823d-e6bbc338bab4-0', tool_calls=[], invalid_tool_calls=[], usage_metadata={'input_tokens': 693, 'output_tokens': 115, 'total_tokens': 808, 'input_token_details': {'cache_read': 512}, 'output_token_details': {}})
+			]
+		}, 
+		interrupts=()
+)
