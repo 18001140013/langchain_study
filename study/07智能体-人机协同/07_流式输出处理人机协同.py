@@ -1,5 +1,9 @@
 """
 案例：流式处理与 HITL 结合
+
+    注意：
+    1 中断消息中的data中有个key=__interrupt__ 数据
+    2 streamMode = messages与updates时，会同时返回updates与messages流，用messages打字模式输出内容，通过updates流处理中断审批.
 """
 
 from langchain.agents import create_agent

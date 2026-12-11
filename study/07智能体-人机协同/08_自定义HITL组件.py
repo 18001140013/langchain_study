@@ -1,6 +1,10 @@
 """
 案例：自定义 HITL 逻辑 —— 按金额阈值动态人工介入
 功能：退款金额 > 500 才触发人工介入确认；≤ 500 自动放行。
+    注意：
+        1 在 after_model 中间件中，检查模型是否调用了某个工具函数，然后通过函数或参数去主动触发中断审批流程。
+        2 通过 interrupt() 触发中断，并等待用户返回中断决策返回 toolMessage。
+        3 interrupt() 是 LangGraph 原语，在这里调用会暂停整个图的执行
 """
 
 from langchain.agents import create_agent
@@ -16,8 +20,8 @@ from init_llm import deepseek_llm
 # ===== 1. 模拟订单数据库 =====
 
 ORDERS = {
-    "ORD001": {"user": "张三", "amount": 200,   "status": "已付款"},
-    "ORD002": {"user": "李四", "amount": 3000,  "status": "已付款"},
+    "ORD001": {"user": "张三", "amount": 200, "status": "已付款"},
+    "ORD002": {"user": "李四", "amount": 3000, "status": "已付款"},
     "ORD003": {"user": "王五", "amount": 15000, "status": "已发货"},
 }
 
@@ -53,7 +57,6 @@ def process_refund(order_id: str) -> str:
     if not order:
         return f"订单 {order_id} 不存在，无法退款"
     return (f"订单 {order_id}（{order['user']}）已退款，退款金额{order['amount']}")
-
 
 
 # ===== 3. 自定义 HITL 中间件：按金额阈值动态人工介入审批 =====
@@ -143,7 +146,6 @@ agent = create_agent(
 
 config = {"configurable": {"thread_id": "session_01"}}
 
-
 # ===== 5. 对话测试 =====
 
 while True:
@@ -163,13 +165,13 @@ while True:
     while True:
         print("[Agent 回复]: ", end="", flush=True)
 
-        interrupted = False # 本轮 stream 是否因中断而跳出
+        interrupted = False  # 本轮 stream 是否因中断而跳出
 
         for chunk in agent.stream(
-            next_input,
-            config=config,
-            stream_mode=["updates", "messages"],
-            version="v2",
+                next_input,
+                config=config,
+                stream_mode=["updates", "messages"],
+                version="v2",
         ):
             if chunk["type"] == "messages":
                 token_data = chunk["data"]
@@ -230,7 +232,7 @@ while True:
         if not interrupted:
             # for 循环正常结束 → 本轮对话完成，跳出内层 while，回到外层等下一句
             print()  # 末尾换行
-            break       # 跳出内层 while，回到外层等下一个用户输入
+            break  # 跳出内层 while，回到外层等下一个用户输入
         else:
             # for 循环被 break（有中断）→ 内层 while 回到顶部，用 next_input 恢复执行
             # 打印一个空行作为中断→恢复执行分割标志
