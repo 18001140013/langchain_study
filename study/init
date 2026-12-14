@@ -1,0 +1,54 @@
+### python环境准备
+LangChain 1.2版本要求Python版本为3.10+以上，这里我们使用anconda 来创建和管理python环境，
+这里默认大家已经安装好了anconda(也可以安装minicoda)，
+本课程使用python环境为3.13.11版本，按照如下方式创建python3.13环境：
+
+#######【搭建一个langchain项目python环境】###################################################################################
+
+#创建一个名为langchain_v1.2的环境，指定Python版本是3.13.11
+conda create --name langchain_v1.2 python=3.13.11
+
+#查看anconda安装好的python环境
+conda env list
+langchain_v1.2           D:\ProgramData\miniconda3\envs\langchain_v1.2
+
+#在命令行窗口切换到某python环境
+conda activate langchain_v1.2
+(langchain_v1.2) C:\Users\wubai>python -V
+Python 3.13.11
+
+#在命令行退出当前python环境
+conda deactivate langchain_v1.2
+
+#删除一个已有的anconda管理的python环境
+conda remove --name langchain_v1.2 --all
+
+#######【加载langchain项目必要依赖包】###################################################################################
+
+安装必要依赖:
+# 切换conda环境
+conda activate langchain_v1.2
+
+#安装依赖
+python -m pip install langchain==1.2.0  langchain-deepseek==1.0.1  dotenv==0.9.9 -i https://pypi.tuna.tsinghua.edu.cn/simple
+
+#######【加载短期、长期记忆MySql存储的依赖包】###################################################################################
+
+#安装必要依赖
+conda activate langchain_v1.2
+python -m pip install langgraph-checkpoint-mysql==3.0.0 pymysql==1.1.2 cryptography==46.0.3
+python -m pip install aiomysql==0.3.2 asyncmy==0.2.11
+
+#### 伪代码例子：配置 MySQL 连接
+DB_URI = "mysql+pymysql://root:123456@localhost:3306/langchain_db?charset=utf8mb4"
+
+with (
+    PyMySQLSaver.from_conn_string(DB_URI) as checkpointer,
+    PyMySQLStore.from_conn_string(DB_URI) as store
+):
+    # 自动创建checkpointer数据库表（首次运行）
+    checkpointer.setup()
+    # 2. 自动创建store数据库表（首次运行）
+    store.setup()
+
+######################################################################################################################################################################
