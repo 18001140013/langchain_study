@@ -1,0 +1,15 @@
+# 查询一个远程订单函数，人-> 模型->工具->模型
+
+{
+	'messages': [
+			HumanMessage(content='帮我查一下 ORD-001 这个订单', additional_kwargs={}, response_metadata={}, id='7b97e950-0a0e-40c7-8bda-8a230de774cb'), 
+			
+			AIMessage(content="I'll check the status of that order for you.", additional_kwargs={'refusal': None}, response_metadata={'token_usage': {'completion_tokens': 50, 'prompt_tokens': 403, 'total_tokens': 453, 'completion_tokens_details': None, 'prompt_tokens_details': {'audio_tokens': None, 'cache_write_tokens': None, 'cached_tokens': 256, 'image_tokens': None, 'text_tokens': None}, 'prompt_cache_hit_tokens': 256, 'prompt_cache_miss_tokens': 147}, 'model_provider': 'deepseek', 'model_name': 'deepseek-flash', 'system_fingerprint': '73542ed2c8053d571c85d712aa4ac397', 'id': '90a49c2f-f5b2-4961-a8e2-4a43e750eeb9', 'finish_reason': 'tool_calls', 'logprobs': None, 'normalized_finish_reason': 'tool_call'}, id='lc_run--01a27f27-a802-74dd-b135-d1fa5066fdf4-0', tool_calls=[{'name': 'check_order', 'args': {'order_id': 'ORD-001'}, 'id': 'call_00_O4FwwFsRyW1MM3ppsgQH5150', 'type': 'tool_call'}], invalid_tool_calls=[], usage_metadata={'input_tokens': 403, 'output_tokens': 50, 'total_tokens': 453, 'input_token_details': {'cache_read': 256}, 'output_token_details': {}}), 
+			
+			ToolMessage(content='订单 ORD-001：无线耳机，已退款，299.0元', name='check_order', id='30610188-673f-4d78-b6b6-9abd9bbfd6bf', tool_call_id='call_00_O4FwwFsRyW1MM3ppsgQH5150'), 
+			
+			AIMessage(content='查询结果如下：\n\n- **订单号**：ORD-001\n- **商品**：无线耳机\n- **状态**：已退款\n- **金额**：299.0 元\n\n该订单已经完成退款，无需再次操作。请问还有其他需要帮助的吗？', additional_kwargs={'refusal': None}, response_metadata={'token_usage': {'completion_tokens': 57, 'prompt_tokens': 481, 'total_tokens': 538, 'completion_tokens_details': None, 'prompt_tokens_details': {'audio_tokens': None, 'cache_write_tokens': None, 'cached_tokens': 256, 'image_tokens': None, 'text_tokens': None}, 'prompt_cache_hit_tokens': 256, 'prompt_cache_miss_tokens': 225}, 'model_provider': 'deepseek', 'model_name': 'deepseek-flash', 'system_fingerprint': '73542ed2c8053d571c85d712aa4ac397', 'id': '51c2b4b9-f683-45c5-9587-0bad1acba60b', 'finish_reason': 'stop', 'logprobs': None, 'normalized_finish_reason': 'stop'}, id='lc_run--01a27f27-acca-7229-9968-668c1f0a0484-0', tool_calls=[], invalid_tool_calls=[], usage_metadata={'input_tokens': 481, 'output_tokens': 57, 'total_tokens': 538, 'input_token_details': {'cache_read': 256}, 'output_token_details': {}})
+		], 
+	
+	'last_op_time': '22:00:36'
+}

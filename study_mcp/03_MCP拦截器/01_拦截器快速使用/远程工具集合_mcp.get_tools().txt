@@ -1,0 +1,16 @@
+# tools: client.get_tools()
+
+	 [
+	 	StructuredTool(
+	 				name='add', 
+	 				description='计算两个整数的和', 
+	 				args_schema={'additionalProperties': False, 'properties': {'a': {'type': 'integer'}, 'b': {'type': 'integer'}}, 'required': ['a', 'b'], 'type': 'object'}, 
+	 				metadata={'_meta': {'fastmcp': {'tags': []}}}, 
+	 				handle_tool_error=<function _handle_mcp_tool_error at 0x1139c5120>, 
+	 				response_format='content_and_artifact', 
+	 				coroutine=<function convert_mcp_tool_to_langchain_tool.<locals>.call_tool at 0x11693f100>
+	 	), 
+	 	
+	 	StructuredTool(name='multiply', description='计算两个整数的积', args_schema={'additionalProperties': False, 'properties': {'a': {'type': 'integer'}, 'b': {'type': 'integer'}, 'ctx': {}}, 'required': ['a', 'b', 'ctx'], 'type': 'object'}, metadata={'_meta': {'fastmcp': {'tags': []}}}, handle_tool_error=<function _handle_mcp_tool_error at 0x1139c5120>, response_format='content_and_artifact', coroutine=<function convert_mcp_tool_to_langchain_tool.<locals>.call_tool at 0x115fa1da0>)
+	 	
+	 ]

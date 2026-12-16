@@ -1,0 +1,10 @@
+一、拦截器访问runtime
+当 MCP 工具在 create_agent 中使用时，
+拦截器可以通过 request.runtime 访问四种运行时信息，
+这些信息来自 LangChain Agent 进程内部——MCP Server 本身是拿不到的。
+
+    属性	                    说明
+    runtime.context	        每次ainvoke调用时传入的上下文对象
+    runtime.state	        Agent 的当前会话状态，含消息历史及自定义字段
+    runtime.store	        LangChain 的长期持久化存储，跨会话共享
+    runtime.tool_call_id	当前工具调用的唯一ID

@@ -1,0 +1,53 @@
+// invoke -> 模型推理后 -> 调用适配器 -> 适配器函数中在请求服务之前拿到的数据
+// 因服务端tool函数拿不到 ToolRuntime?
+MCPToolCallRequest(
+	name='multiply', 
+	args={'a': 8, 'b': 5}, 
+	
+	server_name='math', 
+	
+	headers=None, 
+	
+	runtime=ToolRuntime(
+				state={
+						'messages': [
+							HumanMessage(content='请计算 8 乘以 5 的结果', additional_kwargs={}, response_metadata={}, id='2380489c-51f9-4902-9009-12a972a32ad4'), 
+							AIMessage(content='', additional_kwargs={'refusal': None}, response_metadata={'token_usage': {'completion_tokens': 53, 'prompt_tokens': 354, 'total_tokens': 407, 'completion_tokens_details': None, 'prompt_tokens_details': {'audio_tokens': None, 'cache_write_tokens': None, 'cached_tokens': 0, 'image_tokens': None, 'text_tokens': None}, 'prompt_cache_hit_tokens': 0, 'prompt_cache_miss_tokens': 354}, 'model_provider': 'deepseek', 'model_name': 'deepseek-flash', 'system_fingerprint': '73542ed2c8053d571c85d712aa4ac397', 'id': '5c8ab7a4-cda9-4b51-9a1e-2cef8a80a3ea', 'finish_reason': 'tool_calls', 'logprobs': None, 'normalized_finish_reason': 'tool_call'}, id='lc_run--01a27eb3-bf17-7339-9c04-d37fe7a5e8d8-0', tool_calls=[{'name': 'multiply', 'args': {'a': 8, 'b': 5}, 'id': 'call_00_FiYIIxt7r1t41QphhvBc8177', 'type': 'tool_call'}], invalid_tool_calls=[], usage_metadata={'input_tokens': 354, 'output_tokens': 53, 'total_tokens': 407, 'input_token_details': {'cache_read': 0}, 'output_token_details': {}})
+						]
+				}, 
+				context=None, 
+				
+				store=None, 
+				
+				stream_writer=<function Pregel.astream.<locals>.stream_writer at 0x1114a49a0>, 
+				
+				tool_call_id='call_00_FiYIIxt7r1t41QphhvBc8177', 
+				
+				tools=[
+					StructuredTool(name='add', description='计算两个整数的和', args_schema={'additionalProperties': False, 'properties': {'a': {'type': 'integer'}, 'b': {'type': 'integer'}}, 'required': ['a', 'b'], 'type': 'object'}, metadata={'_meta': {'fastmcp': {'tags': []}}}, handle_tool_error=<function _handle_mcp_tool_error at 0x105305080>, response_format='content_and_artifact', coroutine=<function convert_mcp_tool_to_langchain_tool.<locals>.call_tool at 0x11143efc0>), 
+					
+					StructuredTool(name='multiply', description='计算两个整数的积', args_schema={'additionalProperties': False, 'properties': {'a': {'type': 'integer'}, 'b': {'type': 'integer'}}, 'required': ['a', 'b'], 'type': 'object'}, metadata={'_meta': {'fastmcp': {'tags': []}}}, handle_tool_error=<function _handle_mcp_tool_error at 0x105305080>, response_format='content_and_artifact', coroutine=<function convert_mcp_tool_to_langchain_tool.<locals>.call_tool at 0x1111a1c60>)
+				], 
+				
+				execution_info=
+					ExecutionInfo(
+						checkpoint_id='1f1f9476-142b-64d2-8001-f10ff75011b1', checkpoint_ns='tools:46f3e0d0-2a3e-4e4b-5544-62cdad814ec5', task_id='46f3e0d0-2a3e-4e4b-5544-62cdad814ec5', 
+						thread_id=None, 
+						run_id=None, 
+						node_attempt=1, 
+						node_first_attempt_time=1797422039.495778
+				), 
+				
+				server_info=None,
+				
+				config={'tags': [], 'metadata': {'ls_integration': 'langchain_create_agent', 'langgraph_step': 2, 'langgraph_node': 'tools', 'langgraph_triggers': ('__pregel_push',), 'langgraph_path': ('__pregel_push', 0, False), 'langgraph_checkpoint_ns': 'tools:46f3e0d0-2a3e-4e4b-5544-62cdad814ec5', 'checkpoint_ns': 'tools:46f3e0d0-2a3e-4e4b-5544-62cdad814ec5'}, 'callbacks': <langchain_core.callbacks.manager.AsyncCallbackManager object at 0x111077330>, 'recursion_limit': 9999, 'configurable': {'__pregel_runtime': Runtime(context=None, store=None, stream_writer=<function Pregel.astream.<locals>.stream_writer at 0x1114a49a0>, heartbeat=<function _no_op_heartbeat at 0x106dd4cc0>, previous=None, execution_info=ExecutionInfo(checkpoint_id='1f1f9476-142b-64d2-8001-f10ff75011b1', checkpoint_ns='tools:46f3e0d0-2a3e-4e4b-5544-62cdad814ec5', task_id='46f3e0d0-2a3e-4e4b-5544-62cdad814ec5', thread_id=None, run_id=None, node_attempt=1, node_first_attempt_time=1797422039.495778), server_info=None, control=<langgraph.runtime.RunControl object at 0x11107a470>), '__pregel_replay_state': None, '__pregel_task_id': '46f3e0d0-2a3e-4e4b-5544-62cdad814ec5', '__pregel_send': <built-in method extend of collections.deque object at 0x111169210>, '__pregel_read': functools.partial(<function local_read at 0x106dd5bc0>, PregelScratchpad(step=2, stop=9999, call_counter=<langgraph.pregel._algo.LazyAtomicCounter object at 0x110631a50>, interrupt_counter=<langgraph.pregel._algo.LazyAtomicCounter object at 0x11142e950>, get_null_resume=<function _scratchpad.<locals>.get_null_resume at 0x107162de0>, resume=[], subgraph_counter=<langgraph.pregel._algo.LazyAtomicCounter object at 0x11142ed10>), {'messages': <langgraph.channels.binop.BinaryOperatorAggregate object at 0x1114a1e80>, 'jump_to': <langgraph.channels.ephemeral_value.EphemeralValue object at 0x1114a1f00>, 'structured_response': <langgraph.channels.last_value.LastValue object at 0x1114a1f40>, '__start__': <langgraph.channels.ephemeral_value.EphemeralValue object at 0x1114a1f80>, '__pregel_tasks': <langgraph.channels.topic.Topic object at 0x1114a1fc0>, 'branch:to:model': <langgraph.channels.ephemeral_value.EphemeralValue object at 0x1114a2040>, 'branch:to:tools': <langgraph.channels.ephemeral_value.EphemeralValue object at 0x1114a2080>}, {}, PregelTaskWrites(path=('__pregel_push', 0, False), name='tools', writes=deque([]), triggers=('__pregel_push',))), '__pregel_read_state': functools.partial(<function _proc_input at 0x106dd67a0>, <langgraph.pregel._read.PregelNode object at 0x1111e9d10>, {}, {'messages': <langgraph.channels.binop.BinaryOperatorAggregate object at 0x1114a1e80>, 'jump_to': <langgraph.channels.ephemeral_value.EphemeralValue object at 0x1114a1f00>, 'structured_response': <langgraph.channels.last_value.LastValue object at 0x1114a1f40>, '__start__': <langgraph.channels.ephemeral_value.EphemeralValue object at 0x1114a1f80>, '__pregel_tasks': <langgraph.channels.topic.Topic object at 0x1114a1fc0>, 'branch:to:model': <langgraph.channels.ephemeral_value.EphemeralValue object at 0x1114a2040>, 'branch:to:tools': <langgraph.channels.ephemeral_value.EphemeralValue object at 0x1114a2080>}, for_execution=True, scratchpad=PregelScratchpad(step=2, stop=9999, call_counter=<langgraph.pregel._algo.LazyAtomicCounter object at 0x110631a50>, interrupt_counter=<langgraph.pregel._algo.LazyAtomicCounter object at 0x11142e950>, get_null_resume=<function _scratchpad.<locals>.get_null_resume at 0x107162de0>, resume=[], subgraph_counter=<langgraph.pregel._algo.LazyAtomicCounter object at 0x11142ed10>), input_cache=None), '__pregel_checkpointer': None, 'checkpoint_map': {'': '1f1f9476-142b-64d2-8001-f10ff75011b1'}, 'checkpoint_id': None, 'checkpoint_ns': 'tools:46f3e0d0-2a3e-4e4b-5544-62cdad814ec5', '__pregel_scratchpad': PregelScratchpad(step=2, stop=9999, call_counter=<langgraph.pregel._algo.LazyAtomicCounter object at 0x110631a50>, interrupt_counter=<langgraph.pregel._algo.LazyAtomicCounter object at 0x11142e950>, get_null_resume=<function _scratchpad.<locals>.get_null_resume at 0x107162de0>, resume=[], subgraph_counter=<langgraph.pregel._algo.LazyAtomicCounter object at 0x11142ed10>), '__pregel_call': functools.partial(<function _acall at 0x106f296c0>, <weakref at 0x1114be980; to 'langgraph.types.PregelExecutableTask' at 0x107162e90>, stream=False, retry_policy=None, futures=<weakref at 0x1114be9d0; to 'langgraph.pregel._runner.FuturesDict' at 0x11149fb10>, schedule_task=<bound method AsyncPregelLoop.aaccept_push of <langgraph.pregel._loop.AsyncPregelLoop object at 0x111466900>>, submit=<weakref at 0x11148efd0; to 'langgraph.pregel._executor.AsyncBackgroundExecutor' at 0x111466a50>, loop=<_UnixSelectorEventLoop running=True closed=False debug=False>)}}, 	
+		)
+)
+
+# 返回参数 await handler(request)
+
+返回: 
+	meta={'fastmcp': {'wrap_result': True}} 
+	content=[TextContent(type='text', text='40', annotations=None, meta=None)] 
+	structuredContent={'result': 40} 
+	isError=False

@@ -1,0 +1,20 @@
+# 退款tool执行后，在拦截器中返回 Command(g0='__end__') 中断大模型的推理
+
+{				
+		'messages': 
+					[
+						HumanMessage(content='ORD-001 的耳机有质量问题，帮我退货退款', additional_kwargs={}, response_metadata={}, id='a7e4fab2-e81e-4b3c-b37f-896eebc8950b'), 
+						
+						AIMessage(content="I'll help you with that. Let me first check the order status.", additional_kwargs={'refusal': None}, response_metadata={'token_usage': {'completion_tokens': 54, 'prompt_tokens': 405, 'total_tokens': 459, 'completion_tokens_details': None, 'prompt_tokens_details': {'audio_tokens': None, 'cache_write_tokens': None, 'cached_tokens': 0, 'image_tokens': None, 'text_tokens': None}, 'prompt_cache_hit_tokens': 0, 'prompt_cache_miss_tokens': 405}, 'model_provider': 'deepseek', 'model_name': 'deepseek-flash', 'system_fingerprint': '73542ed2c8053d571c85d712aa4ac397', 'id': '378efcef-25fd-4d58-ab6a-82cd558ebe54', 'finish_reason': 'tool_calls', 'logprobs': None, 'normalized_finish_reason': 'tool_call'}, id='lc_run--01a27f24-a8fa-7296-9890-32ca83e2eb30-0', tool_calls=[{'name': 'check_order', 'args': {'order_id': 'ORD-001'}, 'id': 'call_00_vYQVIy92sKWfI318iwjP8024', 'type': 'tool_call'}], invalid_tool_calls=[], usage_metadata={'input_tokens': 405, 'output_tokens': 54, 'total_tokens': 459, 'input_token_details': {'cache_read': 0}, 'output_token_details': {}}), 
+						
+						ToolMessage(content='订单 ORD-001：无线耳机，已签收，299.0元', name='check_order', id='7202a911-8868-4703-87f9-28778d2ceafe', tool_call_id='call_00_vYQVIy92sKWfI318iwjP8024'), 
+						
+						AIMessage(content="The order is signed for (已签收), so it's eligible for a refund. Let me process that for you.", additional_kwargs={'refusal': None}, response_metadata={'token_usage': {'completion_tokens': 65, 'prompt_tokens': 488, 'total_tokens': 553, 'completion_tokens_details': None, 'prompt_tokens_details': {'audio_tokens': None, 'cache_write_tokens': None, 'cached_tokens': 256, 'image_tokens': None, 'text_tokens': None}, 'prompt_cache_hit_tokens': 256, 'prompt_cache_miss_tokens': 232}, 'model_provider': 'deepseek', 'model_name': 'deepseek-flash', 'system_fingerprint': '73542ed2c8053d571c85d712aa4ac397', 'id': '2af3072c-f930-4573-abbb-e0f6a7dfdffa', 'finish_reason': 'tool_calls', 'logprobs': None, 'normalized_finish_reason': 'tool_call'}, id='lc_run--01a27f24-ab58-7703-8066-da6e58802006-0', tool_calls=[{'name': 'process_refund', 'args': {'order_id': 'ORD-001'}, 'id': 'call_00_I2b0us7538ew23Fy11ZL6179', 'type': 'tool_call'}], invalid_tool_calls=[], usage_metadata={'input_tokens': 488, 'output_tokens': 65, 'total_tokens': 553, 'input_token_details': {'cache_read': 256}, 'output_token_details': {}}), 
+						
+						ToolMessage(content='退款成功：ORD-001（无线耳机），退款金额 299.0元', name='process_refund', id='b76917a9-0cad-4de9-b433-975f678f4dee', tool_call_id='call_00_I2b0us7538ew23Fy11ZL6179'), 
+						
+						AIMessage(content='已经为您处理完成了：\n\n- **订单号**：ORD-001\n- **商品**：无线耳机\n- **状态**：已签收\n- **退款金额**：299.0 元\n- **结果**：退款成功 ✅\n\n由于是质量问题，退款已全额处理。款项将按原支付渠道退回，一般 1-3 个工作日到账，请留意查收。如有其他需要，随时告诉我～', additional_kwargs={'refusal': None}, response_metadata={'token_usage': {'completion_tokens': 93, 'prompt_tokens': 582, 'total_tokens': 675, 'completion_tokens_details': None, 'prompt_tokens_details': {'audio_tokens': None, 'cache_write_tokens': None, 'cached_tokens': 384, 'image_tokens': None, 'text_tokens': None}, 'prompt_cache_hit_tokens': 384, 'prompt_cache_miss_tokens': 198}, 'model_provider': 'deepseek', 'model_name': 'deepseek-flash', 'system_fingerprint': '73542ed2c8053d571c85d712aa4ac397', 'id': '33e24fea-63f2-496b-8118-c6169d8b4987', 'finish_reason': 'stop', 'logprobs': None, 'normalized_finish_reason': 'stop'}, id='lc_run--01a27f24-adcf-74b9-8ead-3d3d8887cad0-0', tool_calls=[], invalid_tool_calls=[], usage_metadata={'input_tokens': 582, 'output_tokens': 93, 'total_tokens': 675, 'input_token_details': {'cache_read': 384}, 'output_token_details': {}})	
+				], 
+
+		'last_op_time': '21:57:19'   # 自定义状态字段
+}

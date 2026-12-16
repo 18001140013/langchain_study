@@ -1,0 +1,13 @@
+一、拦截器不仅可以读取状态，还可以写入状态和控制执行流，这通过返回 Command 对象实现。
+Command 的核心用法：
+
+    用法	                    语法	                                            效果
+    更新Agent 状态	        Command(update={"key": value})	                往Agent 状态字典中写入自定义字段
+    提前终止	                Command(update={...}, goto="end")	            立即结束Agent 执行
+    路由跳转	                Command(update={...}, goto="node_name")	        跳转到图中指定节点（需自定义图）
+
+    注意：goto="node_name" 需要图中存在对应节点，create_agent 构建的标准图只有 model 和 tools 两个节点，
+    所以非 end 的跳转仅在自定义图中有意义。日常最常用的是 update 更新状态和 goto="__end__" 提前终止。
+
+    1、update: 往Agent 状态字典中写入自定义字段
+    2、goto: 跳转到图中指定节点（需自定义图）
