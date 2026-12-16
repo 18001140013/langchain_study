@@ -1,0 +1,47 @@
+一、MCP认证与安全
+MCP（Model Context Protocol）的认证机制主要用于 HTTP 传输层的安全保护。
+当 MCP 服务器通过 HTTP/SSE 对外暴露时，必须确保只有经过授权的客户端才能调用其中的工具和资源。
+FastMCP 和 MCP Python SDK 共同提供了一套基于 OAuth 2.0 和 JWT（JSON Web Token）标准的认证体系，
+支持从简单的 Bearer Token 验证到完整的 OAuth 2.0 授权服务器等多种认证模式。
+
+注意：认证仅对 HTTP 传输（http、sse、streamable_http）生效，stdio 传输依赖本地进程隔离来保证安全，不需要额外的认证层。
+
+二、流程
+Owner登录Client后想要访问Resource Server中的资源，
+核心流程为：Client 首先去找 Authorization Server 拿 Token，
+然后带着 Token 访问 Resource Server，Resource Server 验证 Token 后放行。
+
+三、JWT (JSON Web Token)
+是一种紧凑、自包含的 Token 格式，即Token 的“身份证”格式。它的结构是三段 Base64 编码的字符串，用 . 分隔：
+结构：Header.Payload.Signature
+例子：eyJhbGciOiJSUzI1NiJ9.eyJzdWIiOiJhZ2VudC0wMDEi.签名内容
+
+1.Header：描述签名算法（如 RS256）。
+2.Payload：存放"声明"（Claims），即 Token 里写了什么信息，例如谁签发的（iss）、给谁用的（aud）、谁持有的（sub）、有什么权限（scope）、什么时候过期（exp）。
+3.Signature：用私钥对前两部分做的数字签名，只能用对应的公钥来验证。签名保证了 Token 内容没有被篡改过。
+
+四、各个角色的职责如下：
+1.Authorization Server（授权服务器 / Token 签发者）
+持有私钥（Private Key），用来给 JWT 签名。
+决定给谁发 Token、Token 里写什么权限（scopes）、Token 有效期多长。
+在企业中通常是自建认证服务，也可以是一个简单的自建签发脚本。
+
+2. MCP Server（资源服务器）
+持有公钥（Public Key），用来验证 JWT 的数字签名，MCP Server 从不接触私钥，它只负责验证。
+配置 JWTVerifier（或更高级的 OAuthProvider），对每个请求自动执行认证。
+验证 Token 的签名、签发方（issuer）、接收方（audience）、过期时间（exp）、权限范围（scopes）。
+认证通过后，将用户身份信息注入到请求上下文中，供工具函数使用。
+
+3. MCP Client（AI Agent）
+从授权服务器获取 JWT Token。
+在建立 HTTP 连接时，通过 headers 参数将 Token 作为 Authorization: Bearer <token> 传入。
+无需理解 Token 的内部结构，只需持有并传递即可。
+
+五、认证与安全的实现代码：
+    三个代码，先运行 gen_token.py 生成公钥和Token，
+    将公钥复制到mcp_server.py 中，
+    将Token复制到mcp_client.py中，
+    然后依次启动mcp_server.py和mcp_client.py即可。
+
+六、总结
+简而言之：定义一个访问串，服务端通过条件验证访问串，如果符合定义要求即可访问，客户端拿着访问串授权访问。

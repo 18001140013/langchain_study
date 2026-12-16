@@ -1,0 +1,58 @@
+一、什么是MCP？
+Model Context Protocol（MCP）是一套开放协议，规定了LLM应用与外部工具、数据源之间的标准化通信方式。
+它为"模型如何发现工具有哪些能力、怎么调用工具、工具怎么返回结果"这个问题，提供了一套通用规范。
+MCP由 Anthropic于2024年11月发布并开源，至今已获得几乎所有主流 AI 平台的支持。
+
+二、作用
+没有MCP之前，开发者每接入一个外部服务，就要写一套适配代码：定义工具 Schema、处理认证、解析返回值、写工具描述让LLM理解怎么用。100个工具 × 3个Agent = 300次重复劳动，这个场景被称为 "N×M 问题"。
+
+MCP把复杂度从N×M降到了N+M。每个服务只实现一次MCP服务器，所有支持MCP的客户端都能直接使用。换个角度说：写一次工具，到处可用。
+
+LangChain Agent场景下，这直接解决了两个痛点：
+
+工具复用：一个MCP服务器写好之后，可以被多个Agent共享，不需要在每个项目里重新定义工具。
+工具与Agent解耦：工具提供方（比如后端团队）只维护MCP服务器，Agent开发者只负责组装和使用——职责边界清楚
+
+三、角色
+MCP 采用经典的客户端-服务器架构，包含三个核心角色：
+
+MCP Host：用户直接交互的 AI 应用（如 Claude Desktop、LangChain Agent）。
+MCP Client：与 MCP Server 建立一对一连接的客户端，负责解析模型请求并转发到对应的 MCP Server。
+MCP Server：实际运行外部工具（如访问文件系统、发送邮件、查询日历）的服务端，负责处理请求并将结果返回给 Client。
+
+四、协议方式：
+MCP Client与MCP Server之间有两种通信机制：Stdio（标准输入/输出）和Streamable HTTP(服务器发送事件)，两种机制介绍如下：
+
+Stdio（标准输入/输出）：当服务器和客户端同时运行在本机时，可以使用Stdio机制。
+Streamable HTTP：当服务器部署在远程服务器上，客户端通过HTTP 请求发送消息使用这种方式。
+
+五、LangChain Agent集成MCP
+LangChain Agent集成MCP核心组件就两个：MCP Server（提供工具的一方）和 MultiServerMCPClient（消费工具的一方）。
+
+1. 创建MCP Server可以使用FastMCP 库（需要安装fastmcp），该库是目前最流行的python MCP Server框架。
+2. MultiServerMCPClient 是 LangChain 接入 MCP 的入口，它管理一个或多个 MCP Server 的连接，并将 Server 暴露的工具注册到 LangChain 中供 Agent 使用。
+
+LangChain 通过 langchain-mcp-adapters 库将 MCP Tool 转换为 LangChain 的 BaseTool 实例,从 Agent 的角度看，使用 MCP Tool 和使用普通 LangChain Tool 没有任何区别，可以像使用本地工具一样使用远程 MCP 服务——因为 MCP Tool 已经被"适配"成了 LangChain Tool。
+
+六、依赖
+LangChain集成MCP 必须安装如下依赖：
+pip install fastmcp==3.4.2
+pip install langchain-mcp-adapters==0.3.0
+
+七、传输方式对比：
+                    特性	Stdio	                Streamable HTTP
+通信方式：	        标准输入/输出（子进程）	        HTTP POST/GET
+部署位置：	        本地（客户端启动子进程）	    独立部署的Web 服务
+多客户端共享：	    不支持（一对一）	            支持（一对多）
+认证支持：	        不适用（本地进程）	            Header 认证 / OAuth2
+适用场景：	        本地开发、单机工具	            生产（环境、共享服务）
+
+八、LangChain Agent Tools与MCP Tools 区别：
+LangChain Tool 是一个框架内的工具定义方式，MCP Tool 是一个跨框架的工具标准协议，两者对比如下：
+    维度	                LangChain Tool	                    MCP Tool
+    本质	                框架级别的抽象（Python 对象）	        协议级别的定义
+    定义方式	            @tool 装饰器或 BaseTool子类	        FastMCP @mcp.tool() 装饰器
+    运行位置	            Agent 同一进程内	                    独立的MCP Server 进程
+    通信方式	            直接函数调用	                        stdio 或 HTTP 远程调用
+    跨框架	            仅限LangChain/LangGraph	            所有MCP 客户端（Claude、ChatGPT、LangChain、Cursor 等）
+    复用性	            每换一个框架需重写	                    一次编写，随处使用
