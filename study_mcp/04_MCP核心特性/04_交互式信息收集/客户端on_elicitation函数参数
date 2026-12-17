@@ -1,0 +1,36 @@
+【参数1:mcp_context】
+mcp_context: RequestContext(
+                    request_id=0,
+                    meta=None,
+                    session=<mcp.client.session.ClientSession object at 0x106d38910>,
+                    lifespan_context=None,
+                    experimental=None,
+                    request=None,
+                    close_sse_stream=None,
+                    close_standalone_sse_stream=None
+           )
+【参数2:params】
+params:
+    task=None
+    meta=None
+    mode='form'
+    message='文件 orders.zip 已经存在，请选择处理方式：'
+    requestedSchema={
+        'properties': {
+            'value': {
+                'enum': ['覆盖已有文件', '跳过该文件', '取消导入'],
+                'title': 'Value',
+                'type': 'string'
+            }
+        },
+        'required': ['value'],
+        'title': 'ScalarElicitationType',
+        'type': 'object'
+    }
+
+【参数3:context】
+context:
+    CallbackContext(
+            server_name='import_svc',
+            tool_name='import_file'
+    )

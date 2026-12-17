@@ -1,0 +1,50 @@
+1《用途》
+Elicitation 是 MCP 协议 2025-11-25 版本引入的能力——允许 MCP 服务器在工具执行过程中，主动向用户请求额外信息。
+传统工具调用是单向的：Agent 给参数，服务器返回结果。
+如果服务器发现自己缺少某些信息，只能返回错误、让 Agent 重新调用——来回好几轮。
+Elicitation 把这个问题从"多轮对话"变成了"单次调用内的交互"。
+服务器可以通过 ctx.elicit() 向客户端发出一个带 Schema 的请求，客户端（或用户）响应后，工具继续执行。
+
+2《用法-Server端》Server端创建的工具逻辑中通过ctx.elicit()向Client端发送询问：
+
+from fastmcp import FastMCP, Context
+
+mcp = FastMCP("Demo")
+
+@mcp.tool()
+async def create_profile(name: str, ctx: Context) -> str:
+    result = await ctx.elicit(
+        message=f"请填写 {name} 的以下信息：",
+        response_type=UserDetails,   # Pydantic 模型，定义需要哪些字段
+    )
+    if result.action == "accept" and result.data:
+        return f"已创建 {name} 的档案"
+    if result.action == "decline":
+        return f"已创建最简档案（用户拒绝提供信息）"
+    return "操作已取消"
+
+3《用法-Client端》Client端通过在Callbacks中指定on_elicitation回调处理询问：
+
+from mcp.types import ElicitRequestParams, ElicitResult
+
+async def on_elicitation(mcp_context, params, context) -> ElicitResult:
+    # 真实场景：弹窗让用户填写，返回用户输入
+    return ElicitResult(action="accept", content={"email": "...", "age": 25})
+
+client = MultiServerMCPClient({...}, callbacks=Callbacks(on_elicitation=on_elicitation))
+
+4 Client端回调函数中必须返回ElicitResult对象，该对象中包含两个字段：action（用户相应给Server端的动作）、content（提交给Server的数据）。
+“accept”	用户提交了数据	result.action == "accept"，result.data 有值
+“decline”	用户拒绝	result.action == "decline"，result.data 为 None
+“cancel”	用户取消	result.action == "cancel"
+
+5 只有当action=“accept”时，content才需要返回用户填写的内容，内容格式取决于Server端response_type的类型：
+Server端response_type	content的格式	示例
+list[str]单选列表	{"value": "选中的字符串"}	{"value": "覆盖已有文件"}
+BaseModel 多字段表单	{"字段1": 值1, "字段2": 值2}	{"email": "a@b.com", "age": 25}
+str 单值	{"value": "用户输入的字符串"}	{"value": "同意"}
+int 单值	{"value": 42}	{"value": 42}
+
+6 Server端ctx.elicit(参数...) 常见参数说明如下：
+message	str	向用户展示的提示消息，告诉用户需要提供什么
+response_type	BaseModel / list[str]/str/int	定义期望的响应格式,list[str]用于单选、BaseModel 用于多字段表
