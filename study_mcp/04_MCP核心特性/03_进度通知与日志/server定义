@@ -1,0 +1,36 @@
+1、服务端的进行任务时的进度传给客户端，客户端通过callback函数获取进度。
+from mcp.server.fastmcp import Context, FastMCP
+
+mcp = FastMCP("ReportService")
+
+@mcp.tool()
+async def export_report(date: str, ctx: Context) -> str:
+    """导出报表（模拟耗时操作）"""
+    await ctx.report_progress(0, 100, "开始导出...")
+
+    # 阶段一
+    await asyncio.sleep(1)
+    await ctx.report_progress(30, 100, "查询数据中")
+
+    # 阶段二
+    await asyncio.sleep(1)
+    await ctx.report_progress(60, 100, "生成图表中")
+
+    # 阶段三
+    await asyncio.sleep(1)
+    await ctx.report_progress(100, 100, "导出完成")
+
+    return "报表已导出"
+
+
+
+2、服务端进行任务时打印日志方便客户端调试。
+@mcp.tool()
+async def process_data(ctx: Context) -> str:
+    await ctx.debug("开始读取配置...")      # 调试信息，默认不发送给客户端
+    await ctx.info("开始处理数据")          # 一般信息
+    await ctx.warning("数据源响应较慢")      # 警告
+    await ctx.error("数据库连接失败")        # 错误
+    return "处理完成"
+
+

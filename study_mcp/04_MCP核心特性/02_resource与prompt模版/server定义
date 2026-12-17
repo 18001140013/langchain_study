@@ -1,0 +1,31 @@
+1) 静态资源（固定URI，固定内容）
+@mcp.resource("config://tags", mime_type="application/json")
+def get_tags() -> str:
+    """获取关注列表标签"""
+    return json.dumps(["科技", "金融", "新能源"])
+
+2) 模版资源（URI中包含参数）
+@mcp.resource("stock://{symbol}")
+def stock_quote(symbol: str) -> str:
+    """获取指定股票行情"""
+    return json.dumps({"symbol": symbol, "price": 198.5})
+
+****************************************************************************************************
+# 无参数模板
+@mcp.prompt
+def analysis_framework() -> str:
+    """标准分析框架"""
+    return f"请按以下框架分析：\n1. 基本面\n2. 技术面\n3. 综合评级"
+
+# 带参数模板
+@mcp.prompt
+def analysis_report(stock_name: str) -> str:
+    """为指定股票生成分析报告模板"""
+    return (
+        f"请对 {stock_name} 进行投资分析，包括：\n"
+        "1. 基本面分析（估值水平）\n"
+        "2. 技术面分析（近期走势）\n"
+        "3. 行业对比\n"
+        "4. 综合评级（买入/持有/卖出），附理由"
+    )
+

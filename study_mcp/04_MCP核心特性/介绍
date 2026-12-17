@@ -1,0 +1,30 @@
+核心特性：
+1、远程tool调用出错处理
+    - 当远程tool调用失败时，通过raise异常，MCP拦截器会捕获异常并记录到State中
+    - 异常信息会包含在State中，方便后续分析和处理，错误信息包装为：status="error" 的 ToolMessage 返回给模型
+    - 可以根据异常信息，触发重试机制，
+    - 重试次数可以通过prompt配置
+    - handler_tool_error = False 时，出错时，直接返回异常信息，不触发重试机制
+
+2、 资源与提示此
+    - 从服务端获取资源信息，如数据库连接、文件路径等
+    - 从服务端获取提示信息，系统提示词
+    - @mcp.resource 装饰器，用于指定资源信息的获取方式
+    - @mcp.prompt 装饰器，用于指定提示信息的获取方式
+
+    1）静态资源（固定URI，固定内容）
+    @mcp.resource("config://tags", mime_type="application/json")
+    2）模版资源（URI中包含参数）
+    @mcp.resource("stock://{symbol}")
+    def stock_quote(symbol: str) -> str:
+        return json.dumps({"symbol": symbol, "price": 198.5})
+
+    注意：
+    - “URI:config://tags”客户端通过这个地址读取；
+    - mime_type 是返回内容类型，客户端根据此类型决定如何渲染，
+        · 没有预定义的可选值列表，任意标准 MIME type 字符串均可，
+        · 常见用法如 text/plain、text/markdown、application/json、image/png。
+    - URI stock://{symbol} 中的 {symbol} 是占位符，
+        · 函数参数 symbol: str 与之对应，客户端读取时传入实际值，
+        · 可同时有多个参数：order://{user_id}/{order_id}/detail。
+

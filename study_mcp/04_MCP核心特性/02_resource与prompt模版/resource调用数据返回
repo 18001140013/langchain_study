@@ -1,0 +1,24 @@
+一、加载远程资源
+client.get_resource('serverName',uris=['uri1','uri2'])
+[
+metadata={
+	'uri': 'research://methodology'} 
+	data='\n        ## 股票分析框架\n        1. **基本面分析**：查看公司营收、利润，判断估值是否合理\n        2. **技术面分析**：查看近期价格走势和涨跌幅\n        3. **行业对比**：与同行业竞争对手比较估值水平\n        4. **综合评级**：给出买入/持有/卖出评级，附理由\n        ' 
+	mimetype='text/markdown'
+
+metadata={
+	'uri': 'market://overview'} 
+	data='[{"sector": "人工智能", "change": "+3.2%", "hot_stocks": ["NVDA", "AMD"]}, {"sector": "新能源汽车", "change": "+1.8%", "hot_stocks": ["TSLA", "BYD"]}, {"sector": "金融", "change": "+0.5%", "hot_stocks": ["000001", "601398"]}]' 
+	mimetype='application/json'
+]
+
+二、加载远程提示词
+clent.get_prompt(''myserverName,'promptName',argument={key=value})
+
+msgs: 
+	[
+		HumanMessage(
+			content='请对 目标股票 进行投资分析，输出格式如下：\n---------------\n【目标股票 投资分析报告】\n一、基本面分析\n二、技术面分析\n三、行业对比\n四、综合评级\n---------------\n', additional_kwargs={}, 
+			response_metadata={}
+		)
+	]

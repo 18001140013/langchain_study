@@ -1,0 +1,40 @@
+****** Resource **********************************************************************************************
+# 1. 从 Server 读取 Resource
+blobs = await client.get_resources("server_name")
+
+# 2. 也可以按 URI 筛选
+blobs = await client.get_resources("server_name", uris=["stock://AAPL", "config://tags"])
+
+# 3. 读取结果是 Blob 对象列表
+for blob in blobs:
+    text = blob.as_string()           # 文本内容
+    uri = blob.metadata["uri"]        # 资源 URI
+    mime = blob.mimetype              # MIME 类型
+
+# 4. 最常见的做法：把内容注入 System Prompt
+context = "\n".join(b.as_string() for b in blobs)
+agent = create_agent(
+model=llm,
+tools=tools,
+system_prompt=f"背景知识：\n{context}"
+)
+
+
+****** Prompt ****************************************************************************************************
+# 加载 Prompt
+msgs = await client.get_prompt("server_name", "analysis_report",
+                                arguments={"stock_name": "特斯拉(TSLA)"})
+
+# 返回结果是 LangChain Message 列表
+prompt_text = msgs[0].content  # 取第一条消息的内容
+
+# 用法一：注入 System Prompt（让 Agent 按模板格式输出）
+agent = create_agent(model=llm, tools=tools,
+                     system_prompt=f"请按以下格式输出：\n{prompt_text}")
+
+# 用法二：作为用户消息的一部分
+response = await agent.ainvoke({
+    "messages": [
+        {"role": "user", "content": f"分析特斯拉。请严格按以下格式：\n{prompt_text}"}
+    ]
+})
