@@ -1,11 +1,11 @@
 """
 Elicitation 交互式信息收集 —— 控制台真实输入
 
-以上代码关于定义的“on_elicitation”方法的参数解释如下：
+以下代码关于定义的“on_elicitation”方法的参数解释如下：
 
-“mcp_context: RequestContext”:MCP SDK原始请求上下文，这是 MCP 协议层的底层对象，绝大多数情况下用不到它。 它包含当前 MCP 连接的底层信息（session、request_id 等），仅在需要直接操作 MCP session 时才用到，比如发送额外的协议消息。
-“params: ElicitRequestParams”：Server端发来的询问内容，包含 Server 端 ctx.elicit() 发来的所有信息。
-“context: CallbackContext”:LangChain 适配器的回调上下文，包含 server_name（MCP Server 名称）和 tool_name（正在执行的工具名）。
+1.“mcp_context: RequestContext”:MCP SDK原始请求上下文，这是 MCP 协议层的底层对象，绝大多数情况下用不到它。 它包含当前 MCP 连接的底层信息（session、request_id 等），仅在需要直接操作 MCP session 时才用到，比如发送额外的协议消息。
+2.“params: ElicitRequestParams”：Server端发来的询问内容，包含 Server 端 ctx.elicit() 发来的所有信息。
+3.“context: CallbackContext”:LangChain 适配器的回调上下文，包含 server_name（MCP Server 名称）和 tool_name（正在执行的工具名）。
 
 """
 import asyncio
